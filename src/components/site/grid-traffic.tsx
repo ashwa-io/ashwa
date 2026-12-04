@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 const CELL = 64; // must match .grid-lines background-size
-const MAX_SPEED = 1.1; // grid cells a second (about 70px), whatever the section speed
+const MAX_SPEED = 0.6; // grid cells a second (about 38px), whatever the section speed
 const KINDS =["car", "truck", "suv", "pickup", "jeep", "sports"] as const;
 // Body fills of each drawing and how much darker than the chosen colour each is painted.
 // Same table as ashwa_web's vehicleMarker.ts; glass, tyres and lights keep their own colour.
@@ -42,7 +42,7 @@ export function GridTraffic({ count = 4, speed = 1, className = "inset-0" }: { c
     const cars = Array.from(el.children, (node) => {
       const [cols, rows] = size();
       const q = rand(4);
-      return { node: node as HTMLElement, i: rand(cols + 1), j: rand(rows + 1), q, p: Math.random(), angle: q * 90, speed: Math.min(MAX_SPEED, speed * (0.45 + Math.random() * 1.1)) };
+      return { node: node as HTMLElement, i: rand(cols + 1), j: rand(rows + 1), q, p: Math.random(), angle: q * 90, speed: Math.min(MAX_SPEED, speed * (0.3 + Math.random() * 0.4)) };
     });
 
     // Repaint each drawing in a random colour.
