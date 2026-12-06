@@ -76,7 +76,7 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 print:hidden",
         // Always a solid bar: some heroes are dark and the nav must stay readable on them.
         "border-b bg-background/90 backdrop-blur-xl",
         scrolled || open || mobile ? "border-border" : "border-transparent",

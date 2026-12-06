@@ -1,0 +1,144 @@
+/* Loaded by the /tools routes only. */
+
+/* Stamp, from ashwa_ui: the block winds up and slams; the ink lands on impact and bleeds a little after. */
+.stamp-block {
+  animation: stamp-block 0.7s both;
+}
+.stamp-block-shadow {
+  animation: stamp-block-shadow 0.7s both;
+}
+.stamp-ink {
+  animation: stamp-ink 0.04s linear 0.36s both;
+}
+.stamp-bleed {
+  animation: stamp-bleed 1.1s cubic-bezier(0.23, 1, 0.32, 1) 0.41s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-block {
+    display: none;
+  }
+  .stamp-ink,
+  .stamp-bleed {
+    animation: none;
+  }
+}
+
+@keyframes stamp-block {
+  0% {
+    opacity: 0;
+    transform: scale(1.3) rotate(-4deg);
+    animation-timing-function: ease-out;
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.18) rotate(-2deg);
+    animation-timing-function: ease-in-out;
+  }
+  37% {
+    opacity: 1;
+    transform: scale(1.23) rotate(-1.5deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.035, 0.95);
+    animation-timing-function: ease-out;
+  }
+  63% {
+    opacity: 1;
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14) rotate(1deg);
+  }
+}
+@keyframes stamp-block-shadow {
+  0% {
+    opacity: 0;
+    transform: translate(10px, 16px);
+    filter: blur(14px);
+  }
+  20% {
+    opacity: 0.22;
+    transform: translate(7px, 11px);
+    filter: blur(10px);
+  }
+  37% {
+    opacity: 0.24;
+    transform: translate(8px, 12px);
+    filter: blur(11px);
+  }
+  52%,
+  58% {
+    opacity: 0.5;
+    transform: translate(0, 1px);
+    filter: blur(2px);
+  }
+  63% {
+    opacity: 0.4;
+    transform: translate(0, 1px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(7px, 11px);
+    filter: blur(12px);
+  }
+}
+@keyframes stamp-ink {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes stamp-bleed {
+  from {
+    opacity: 0;
+    filter: blur(0);
+    scale: 1;
+  }
+}
+
+/* The document is a fixed A4-width sheet, scaled to fit on screen and printed at full size. */
+.tool-sheet {
+  width: 794px;
+  min-height: 1123px;
+  transform-origin: top left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.tool-sheet tr,
+.tool-sheet .keep {
+  break-inside: avoid;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .tool-frame {
+    height: auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .tool-sheet {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

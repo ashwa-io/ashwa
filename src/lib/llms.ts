@@ -1,6 +1,7 @@
 import { DOCS, KIND_META, KINDS, articles } from "@/content";
 import { siteFaqs } from "@/content/faqs";
 import type { PageDoc } from "@/content/types";
+import { TOOLS } from "@/content/tools";
 import { CONTACT, SITE_URL } from "@/lib/site";
 
 /**
@@ -42,6 +43,12 @@ export function llmsIndex(): string {
     "## Guides",
     "",
     ...articles.map((a) => link(`/resources/${a.slug}`, a.title, a.description)),
+    "",
+    "## Free tools",
+    "",
+    "Free document makers that run in the browser; no sign-up, nothing is uploaded.",
+    "",
+    ...TOOLS.map((t) => link(`/tools/${t.slug}`, t.name, t.seo.description)),
     "",
     "## Company and buying",
     "",

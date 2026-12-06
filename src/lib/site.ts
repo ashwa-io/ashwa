@@ -24,6 +24,7 @@ export const LEGAL_LINKS = [
 
 export const RESOURCE_LINKS = [
   { href: "/resources", label: "Guides and insights", blurb: "Plain-language guides to GPS tracking and fleet operations" },
+  { href: "/tools", label: "Free tools", blurb: "Bilty, transport bill, trip sheet and other document makers" },
   { href: "/faq", label: "FAQ", blurb: "Straight answers on devices, setup, data and pricing" },
   { href: "/devices", label: "Devices", blurb: "The GPS hardware Ashwa works with and how it is fitted" },
   { href: "/integrations", label: "Integrations and API", blurb: "Connect Ashwa to the systems you already run" },

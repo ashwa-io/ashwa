@@ -3,6 +3,7 @@ import { MetadataRoute } from "next";
 import { visualImage } from "@/components/visuals";
 import { DOCS, KINDS, articles } from "@/content";
 import { pageContext } from "@/content/contexts";
+import { TOOLS } from "@/content/tools";
 import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
 
 const lastModified = new Date(CONTENT_UPDATED);
@@ -35,6 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...page(`/resources/${a.slug}`, 0.6),
       lastModified: new Date(a.published),
     })),
+    page("/tools", 0.7),
+    ...TOOLS.map((t) => page(`/tools/${t.slug}`, 0.7)),
     ...["/devices", "/integrations", "/faq", "/about", "/partners", "/contact"].map((p) => page(p, 0.6)),
     ...["/support", "/privacy", "/terms", "/delete-account"].map((path) => ({
       url: `${SITE_URL}${path}`,

@@ -26,7 +26,7 @@ function Column({ title, links }: { title: string; links: { href: string; label:
 
 export function Footer() {
   return (
-    <footer className="on-ink border-t border-ink-line">
+    <footer className="on-ink border-t border-ink-line print:hidden">
       <div className="wrap py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
           <div>
@@ -60,7 +60,7 @@ export function Footer() {
             <div className="space-y-10">
               <Column
                 title="Resources"
-                links={RESOURCE_LINKS.slice(0, 4).map((l) => ({ href: l.href, label: l.label }))}
+                links={RESOURCE_LINKS.slice(0, 5).map((l) => ({ href: l.href, label: l.label }))}
               />
               <Column title="Company" links={COMPANY_LINKS.map((l) => ({ ...l }))} />
             </div>
