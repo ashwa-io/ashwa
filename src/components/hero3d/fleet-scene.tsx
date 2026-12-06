@@ -433,7 +433,8 @@ export function FleetScene({
 
         // Vehicle models: Kenney Car Kit, CC0 (public/models/vehicles). They face +Z, the scene uses +X.
         let redraw = () => {};
-        const models = import("three/examples/jsm/loaders/GLTFLoader.js").then(async ({ GLTFLoader }) => {
+        // Phones keep the box models: the downloaded ones cost 800 KB and a long first render there.
+        const models = small ? null : import("three/examples/jsm/loaders/GLTFLoader.js").then(async ({ GLTFLoader }) => {
           const loader = new GLTFLoader();
           const kinds: Kind[] = ["truck", "bus", "suv", "sports"];
           const loaded = await Promise.all(
@@ -465,7 +466,7 @@ export function FleetScene({
           const fallback = build(spec.kind);
           model.add(...fallback);
           models
-            .then((library) => {
+            ?.then((library) => {
               if (disposed) return;
               fallback.forEach((m) => model.remove(m));
               model.add(library[spec.kind].clone(true));
@@ -504,6 +505,9 @@ export function FleetScene({
         const projected = new THREE.Vector3();
         let width = 1;
         let height = 1;
+        // Overlay sizes, measured on resize only: reading layout every frame forces a reflow.
+        let alertSize = [0, 0];
+        let labelSizes: number[][] = [];
 
         const frame = (elapsed: number) => {
           // The alert ripple: a ring that spreads out from the zone and fades, every three seconds.
@@ -512,31 +516,41 @@ export function FleetScene({
           rippleMaterial.opacity = 0.55 * (1 - phase);
           renderer.render(scene, camera);
           const alert = alertRef.current;
-          if (alert) {
+          if (alert && alertSize[0]) {
             projected.copy(fence.position);
             projected.project(camera);
-            const ax = Math.min(width - alert.offsetWidth / 2 - 8, Math.max(alert.offsetWidth / 2 + 8, (projected.x * 0.5 + 0.5) * width));
-            const ay = Math.max(alert.offsetHeight + 12, (-projected.y * 0.5 + 0.5) * height - 26);
+            const ax = Math.min(width - alertSize[0] / 2 - 8, Math.max(alertSize[0] / 2 + 8, (projected.x * 0.5 + 0.5) * width));
+            const ay = Math.max(alertSize[1] + 12, (-projected.y * 0.5 + 0.5) * height - 26);
             alert.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0) translate(-50%, -100%)`;
           }
           labelled.forEach((v, i) => {
             const el = labelRefs.current[i];
-            if (!el) return;
+            const [w, h] = labelSizes[i] ?? [0, 0];
+            if (!el || !w) return;
             projected.copy(v.model.position);
             projected.y += 3;
             projected.project(camera);
             // Keep the whole card inside the frame, even when its vehicle is near an edge.
-            const halfW = el.offsetWidth / 2 + 8;
+            const halfW = w / 2 + 8;
             const x = Math.min(width - halfW, Math.max(halfW, (projected.x * 0.5 + 0.5) * width));
-            const y = Math.max(el.offsetHeight + 16, (-projected.y * 0.5 + 0.5) * height);
+            const y = Math.max(h + 16, (-projected.y * 0.5 + 0.5) * height);
             el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -100%)`;
             el.style.opacity = String(Math.max(0, Math.min(1, Math.min(v.t, 1 - v.t) / 0.06)));
           });
         };
 
+        const measure = () => {
+          const alert = alertRef.current;
+          alertSize = alert ? [alert.offsetWidth, alert.offsetHeight] : [0, 0];
+          labelSizes = labelled.map((_, i) => {
+            const el = labelRefs.current[i];
+            return el ? [el.offsetWidth, el.offsetHeight] : [0, 0];
+          });
+        };
         const resize = () => {
           width = host.clientWidth || 1;
           height = host.clientHeight || 1;
+          measure();
           renderer.setSize(width, height, false);
           // Fixed world height in view: the map keeps its scale and only crops with the box.
           const view = width / height < 1 ? 44 : 38;
@@ -555,16 +569,33 @@ export function FleetScene({
         sizes.observe(host);
         resize();
         setState("ready");
+        // The overlays mount with this state change; measure them once they exist.
+        requestAnimationFrame(() => {
+          if (disposed) return;
+          measure();
+          frame(0);
+        });
 
         let raf = 0;
         let visible = true;
         let last = performance.now();
+        let measured = last;
         const start = last;
         const tick = (now: number) => {
           raf = 0;
           if (!visible || document.hidden) return;
+          // 30 frames a second is plenty for slow traffic on a phone.
+          if (small && now - last < 30) {
+            raf = requestAnimationFrame(tick);
+            return;
+          }
           const dt = Math.min(0.05, (now - last) / 1000);
           last = now;
+          // Fonts and breakpoints can change the overlay sizes; once a second is cheap.
+          if (now - measured > 1000) {
+            measured = now;
+            measure();
+          }
           fleet.forEach((v) => {
             v.t += v.spec.speed * dt;
             if (v.t >= 1) v.t -= 1;

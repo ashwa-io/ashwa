@@ -37,10 +37,18 @@ export function GridTraffic({ count = 4, speed = 1, className = "inset-0" }: { c
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const rand = (n: number) => Math.floor(Math.random() * n);
-    const size = () => [Math.ceil(el.clientWidth / CELL), Math.ceil(el.clientHeight / CELL)];
+    // Measured on resize only: reading layout every frame forces a reflow.
+    let cols = 0;
+    let rows = 0;
+    const sizes = new ResizeObserver(() => {
+      cols = Math.ceil(el.clientWidth / CELL);
+      rows = Math.ceil(el.clientHeight / CELL);
+    });
+    sizes.observe(el);
+    cols = Math.ceil(el.clientWidth / CELL);
+    rows = Math.ceil(el.clientHeight / CELL);
     // i, j: grid node last passed. q: quarter turns clockwise from north. p: progress to the next node.
     const cars = Array.from(el.children, (node) => {
-      const [cols, rows] = size();
       const q = rand(4);
       return { node: node as HTMLElement, i: rand(cols + 1), j: rand(rows + 1), q, p: Math.random(), angle: q * 90, speed: Math.min(MAX_SPEED, speed * (0.3 + Math.random() * 0.4)) };
     });
@@ -59,10 +67,10 @@ export function GridTraffic({ count = 4, speed = 1, className = "inset-0" }: { c
 
     let raf = 0;
     let last = 0;
+    let shown = false;
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const [cols, rows] = size();
       for (const c of cars) {
         let [dx, dy] = DIRS[((c.q % 4) + 4) % 4];
         c.p += c.speed * dt;
@@ -84,8 +92,11 @@ export function GridTraffic({ count = 4, speed = 1, className = "inset-0" }: { c
           }
         }
         c.angle += (c.q * 90 - c.angle) * Math.min(1, dt * 8);
-        c.node.style.opacity = "1";
         c.node.style.transform = `translate(${(c.i + dx * c.p) * CELL}px,${(c.j + dy * c.p) * CELL}px) translate(-50%,-50%) rotate(${c.angle}deg)`;
+      }
+      if (!shown) {
+        shown = true;
+        for (const c of cars) c.node.style.opacity = "1";
       }
       raf = requestAnimationFrame(frame);
     };
@@ -102,6 +113,7 @@ export function GridTraffic({ count = 4, speed = 1, className = "inset-0" }: { c
     return () => {
       alive = false;
       io.disconnect();
+      sizes.disconnect();
       cancelAnimationFrame(raf);
     };
   }, [speed]);
