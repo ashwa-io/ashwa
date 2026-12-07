@@ -103,8 +103,12 @@ export default function PrivacyPage() {
 
       <LegalSection id="website" title="This website">
         <p>
-          The ashwa.io website does not use advertising, tracking cookies or
-          third-party analytics. It is hosted on Cloudflare, which processes
+          The ashwa.io website does not show advertising. It uses Google
+          Analytics to count visits and see which pages and buttons are used;
+          this sets cookies and sends usage data such as pages viewed, device
+          type and approximate location to Google. What you type into the free
+          tools stays in your browser and is not sent. The site is hosted on
+          Cloudflare, which processes
           request data such as IP addresses to deliver and protect the site. If
           you email us, we use your message and address only to reply.
         </p>

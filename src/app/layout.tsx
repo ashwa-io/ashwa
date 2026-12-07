@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/sections/header";
 import { Footer } from "@/sections/footer";
 import { MotionProvider } from "@/components/site/reveal";
+import { Analytics } from "@/components/site/analytics";
 
 const bebasNeue = Bebas_Neue({
 	weight: "400",
@@ -192,6 +193,7 @@ export default function RootLayout({
           <div id="main">{children}</div>
           <Footer />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );

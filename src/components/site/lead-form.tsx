@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/site/analytics";
 import { useState, type FormEvent } from "react";
 
 import { cn } from "@/lib/utils";
@@ -45,6 +46,7 @@ export function LeadForm({ email, intent }: { email: string; intent: "demo" | "c
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(
       `${subject}: ${get("company") || get("name")}`,
     )}&body=${encodeURIComponent(body)}`;
+    track("generate_lead", { intent });
     setSent(true);
   };
 

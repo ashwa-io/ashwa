@@ -41,5 +41,8 @@ export const COMPANY_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** Google Analytics 4 Measurement ID (G-XXXXXXXXXX). Empty means no analytics is loaded. */
+export const GA_ID = "G-KPEX2798KJ";
+
 /** Public booking page for demo calls (Cal.com). */
 export const CAL_URL = "https://cal.com/ashwa-cgfqvg/30min";

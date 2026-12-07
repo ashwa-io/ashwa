@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/components/site/analytics";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Download, ImagePlus, Plus, RotateCcw, Trash2 } from "lucide-react";
 
@@ -113,6 +114,7 @@ export function Workbench({ def }: { def: ToolDef }) {
     const title = document.title;
     document.title = def.file(dv);
     window.addEventListener("afterprint", () => (document.title = title), { once: true });
+    track("pdf_download", { tool: def.slug });
     window.print();
   };
 
