@@ -542,4 +542,17 @@ export const TOOLS: Tool[] = [
   },
 ];
 
+/** Guides worth reading next to each document, shown under the tool. */
+export const TOOL_GUIDES: Record<string, string[]> = {
+  "bilty-format": ["how-to-reduce-fuel-theft-in-trucks", "fleet-tracking-cost-in-india"],
+  "transport-bill-format": ["fleet-tracking-cost-in-india", "fleet-management-software-buying-checklist"],
+  "trip-sheet-format": ["how-gps-vehicle-tracking-works", "vehicle-document-renewals-checklist"],
+  "vehicle-rental-agreement-format": ["wired-vs-obd-vs-wireless-gps-trackers", "vehicle-document-renewals-checklist"],
+  "driver-salary-slip-format": ["how-to-reduce-fuel-theft-in-trucks", "fleet-management-software-buying-checklist"],
+  "vehicle-log-book-format": ["how-gps-vehicle-tracking-works", "how-to-reduce-fuel-theft-in-trucks"],
+  "vehicle-inspection-checklist": ["vehicle-document-renewals-checklist", "ais-140-explained"],
+  "school-bus-fee-receipt": ["school-bus-rules-by-state-in-india", "school-bus-safety-and-tracking-guide"],
+  "school-bus-fee-structure": ["school-bus-rules-by-state-in-india", "school-bus-safety-and-tracking-guide"],
+};
+
 export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug);

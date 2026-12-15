@@ -6,7 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { pageMeta } from "@/components/site/page-hero";
 import { Breadcrumbs, CardLink, FaqList, JsonLd } from "@/components/site/ui";
 import { ToolLoader } from "@/components/tools/tool-loader";
-import { TOOLS, getTool } from "@/content/tools";
+import { articles } from "@/content";
+import { TOOLS, TOOL_GUIDES, getTool } from "@/content/tools";
 import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ToolPage({ params }: Props) {
   const tool = getTool((await params).slug);
   if (!tool) notFound();
+  const guides = articles.filter((a) => TOOL_GUIDES[tool.slug]?.includes(a.slug));
   const others = TOOLS.filter((t) => t.slug !== tool.slug);
 
   return (
@@ -114,6 +116,19 @@ export default async function ToolPage({ params }: Props) {
               Common questions
             </h2>
             <FaqList faqs={tool.faqs} />
+          </div>
+        </section>
+
+        <section aria-labelledby="guides-title" className="border-t border-border py-16 md:py-24">
+          <div className="wrap">
+            <h2 id="guides-title" className="display-3">
+              Guides to read next
+            </h2>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {guides.map((a) => (
+                <CardLink key={a.slug} href={`/resources/${a.slug}`} kicker={a.category} title={a.title} body={a.description} />
+              ))}
+            </div>
           </div>
         </section>
 

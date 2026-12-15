@@ -108,9 +108,11 @@ export default function PrivacyPage() {
           this sets cookies and sends usage data such as pages viewed, device
           type and approximate location to Google. What you type into the free
           tools stays in your browser and is not sent. The site is hosted on
-          Cloudflare, which processes
-          request data such as IP addresses to deliver and protect the site. If
-          you email us, we use your message and address only to reply.
+          Cloudflare, which processes request data such as IP addresses to
+          deliver and protect the site. If you send an enquiry form, the name,
+          phone number and other details you enter are emailed to us through
+          Cloudflare. We use them, and any email you write to us, only to reply
+          to your enquiry.
         </p>
       </LegalSection>
 

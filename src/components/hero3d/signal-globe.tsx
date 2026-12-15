@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { STILL_QUERY } from "./fleet-scene";
+
 /**
  * A dotted globe with glowing vehicle points over India. Each time a point
  * "pings", circular waves spread from it. Nothing else: no box, no lines.
  * Plain three.js, loaded only when the section scrolls near the viewport.
- * `fallback` (the designed still picture) shows for reduced motion or no WebGL.
+ * `fallback` (the designed still picture) shows on phones, for reduced motion and without WebGL.
  */
 
 /** Sample places. [lat, lon] in degrees. */
@@ -41,7 +43,7 @@ export function SignalGlobe({ fallback, className }: { fallback: ReactNode; clas
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia(`(prefers-reduced-motion: reduce), ${STILL_QUERY}`).matches) {
       setFailed(true);
       return;
     }

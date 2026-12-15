@@ -115,7 +115,7 @@ export function llmsFull(): string {
       "",
       a.intro,
       "",
-      ...a.sections.flatMap((s) => [`### ${s.heading}`, ...s.body, ...(s.list ?? []).map((x) => `- ${x}`), ""]),
+      ...a.sections.flatMap((s) => [`### ${s.heading}`, ...s.body, ...(s.list ?? []).map((x) => `- ${x}`), ...(s.table ? [s.table.head, ...s.table.rows].map((r) => `- ${r.join(" | ")}`) : []), ...(s.sources ?? []).map((x) => `- Source: ${x.label}: ${x.url}`), ""]),
       ...a.faqs.flatMap((f) => [`**${f.q}**`, f.a, ""]),
     ]),
     "# Frequently asked questions",

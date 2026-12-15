@@ -88,7 +88,7 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           </nav>
 
-          <div>
+          <div className="min-w-0">
             <p className="text-[1.3rem] leading-relaxed">{a.intro}</p>
             {a.sections.map((s) => (
               <section key={s.heading} id={anchor(s.heading)} className="mt-12 scroll-mt-28">
@@ -107,6 +107,57 @@ export default async function ArticlePage({ params }: Props) {
                       </li>
                     ))}
                   </ul>
+                ) : null}
+                {s.table ? (
+                  <div
+                    role="region"
+                    aria-label={s.heading}
+                    tabIndex={0}
+                    className="mt-6 overflow-x-auto rounded-2xl border border-border bg-card"
+                  >
+                    <table className="w-full min-w-[40rem] border-collapse text-left text-[0.92rem] leading-snug">
+                      <thead>
+                        <tr className="border-b border-border">
+                          {s.table.head.map((h) => (
+                            <th key={h} scope="col" className="px-4 py-3 align-bottom font-semibold">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {s.table.rows.map(([first, ...rest]) => (
+                          <tr key={first}>
+                            <th scope="row" className="px-4 py-3 align-top font-semibold">
+                              {first}
+                            </th>
+                            {rest.map((cell, i) => (
+                              <td key={i} className="px-4 py-3 align-top text-foreground/85">
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+                {s.sources ? (
+                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                    Sources:{" "}
+                    {s.sources.map((x, i) => (
+                      <span key={x.url}>
+                        {i ? "; " : ""}
+                        <a
+                          href={x.url}
+                          rel="noopener"
+                          className="underline underline-offset-4 transition-colors hover:text-foreground"
+                        >
+                          {x.label}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
                 ) : null}
               </section>
             ))}

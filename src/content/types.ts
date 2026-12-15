@@ -81,6 +81,10 @@ export interface ArticleSection {
   body: string[];
   /** Optional bullet list shown after the paragraphs. */
   list?: string[];
+  /** Optional table; the first cell of each row is its heading. */
+  table?: { head: string[]; rows: string[][] };
+  /** Pages the section's facts come from. */
+  sources?: { label: string; url: string }[];
 }
 
 export interface Article {

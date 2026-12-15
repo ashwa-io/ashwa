@@ -12,6 +12,9 @@ import { cn } from "@/lib/utils";
  * Plain three.js, loaded on the client only: the hero copy is server-rendered.
  */
 
+/** Phones and touch screens get a still of the map instead of the live scene. */
+export const STILL_QUERY = "(max-width: 767px), (pointer: coarse)";
+
 type Kind = "truck" | "bus" | "suv" | "sports";
 
 /** The live card that follows a vehicle. Sample data, not real people. */
@@ -136,7 +139,7 @@ export function FleetScene({
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || window.matchMedia(STILL_QUERY).matches) return;
     let disposed = false;
     let cleanup = () => {};
 
@@ -144,12 +147,11 @@ export function FleetScene({
       .then((THREE) => {
         if (disposed) return;
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const small = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.shadowMap.enabled = !small;
+        renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         // Buildings never move, so their shadows are rendered once.
         renderer.shadowMap.autoUpdate = false;
@@ -171,7 +173,7 @@ export function FleetScene({
         scene.add(new THREE.HemisphereLight("#ffffff", "#ddd5c4", 1.55));
         const sun = new THREE.DirectionalLight("#fff4de", 1.45);
         sun.position.set(-30, 46, 18);
-        sun.castShadow = !small;
+        sun.castShadow = true;
         sun.shadow.mapSize.set(2048, 2048);
         sun.shadow.camera.left = -52;
         sun.shadow.camera.right = 52;
@@ -433,8 +435,7 @@ export function FleetScene({
 
         // Vehicle models: Kenney Car Kit, CC0 (public/models/vehicles). They face +Z, the scene uses +X.
         let redraw = () => {};
-        // Phones keep the box models: the downloaded ones cost 800 KB and a long first render there.
-        const models = small ? null : import("three/examples/jsm/loaders/GLTFLoader.js").then(async ({ GLTFLoader }) => {
+        const models = import("three/examples/jsm/loaders/GLTFLoader.js").then(async ({ GLTFLoader }) => {
           const loader = new GLTFLoader();
           const kinds: Kind[] = ["truck", "bus", "suv", "sports"];
           const loaded = await Promise.all(
@@ -584,11 +585,6 @@ export function FleetScene({
         const tick = (now: number) => {
           raf = 0;
           if (!visible || document.hidden) return;
-          // 30 frames a second is plenty for slow traffic on a phone.
-          if (small && now - last < 30) {
-            raf = requestAnimationFrame(tick);
-            return;
-          }
           const dt = Math.min(0.05, (now - last) / 1000);
           last = now;
           // Fonts and breakpoints can change the overlay sizes; once a second is cheap.
@@ -648,6 +644,15 @@ export function FleetScene({
 
   return (
     <div className={cn("relative", className)}>
+      {/* The source matches STILL_QUERY, so desktops never download the still. */}
+      <picture>
+        <source media={STILL_QUERY} srcSet="/images/site/hero-map-phone.webp" />
+        <img
+          src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+          alt=""
+          className="absolute inset-0 size-full object-cover"
+        />
+      </picture>
       {state === "failed" ? (
         <div className="grid size-full place-items-center p-6">
           <Image
