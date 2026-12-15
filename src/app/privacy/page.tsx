@@ -109,9 +109,9 @@ export default function PrivacyPage() {
           type and approximate location to Google. What you type into the free
           tools stays in your browser and is not sent. The site is hosted on
           Cloudflare, which processes request data such as IP addresses to
-          deliver and protect the site. If you send an enquiry form, the name,
-          phone number and other details you enter are emailed to us through
-          Cloudflare. We use them, and any email you write to us, only to reply
+          deliver and protect the site. The enquiry form opens your own email
+          app with the details you entered, and they reach us only if you send
+          that email. We use them, and any email you write to us, only to reply
           to your enquiry.
         </p>
       </LegalSection>
