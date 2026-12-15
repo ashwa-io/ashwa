@@ -20,8 +20,9 @@ export default function PrivacyPage() {
         <p>
           This policy explains what information Ashwa (&quot;we&quot;,
           &quot;us&quot;) handles when you use the ashwa.io website, the Ashwa
-          vehicle tracking platform (the web dashboard and API) and the Ashwa
-          mobile app for Android and iOS (together, the &quot;Services&quot;).
+          vehicle tracking platform (the web dashboard and API), the Ashwa
+          mobile app and the Ashwa School Parent app for Android and iOS
+          (together, the &quot;Services&quot;).
         </p>
       }
     >
@@ -99,6 +100,60 @@ export default function PrivacyPage() {
           </li>
           <li>The app has no advertising and no third-party analytics.</li>
         </ul>
+      </LegalSection>
+
+      <LegalSection id="parent-app" title="The Ashwa School Parent app">
+        <p>
+          This app is for parents and guardians whose school uses Ashwa for its
+          buses. The school decides who can use it and enters the details below.
+          We handle them for the school.
+        </p>
+        <ul>
+          <li>
+            <strong>About you:</strong> your name, phone number and, if the
+            school gave it, your email address.
+          </li>
+          <li>
+            <strong>About your child:</strong> name, class, school, bus route,
+            stop and pickup and drop times. The app does not ask for a photo of
+            your child.
+          </li>
+          <li>
+            <strong>Signing in:</strong> you use a 6-digit PIN or Google. Your
+            school gives you a first PIN and can see it until you choose your
+            own; the PIN you choose is stored only in hashed form. With Google we use your email address
+            only to find the school that listed it.
+          </li>
+          <li>
+            <strong>What you send:</strong> the days you say your child is not
+            riding, and the names you give to share links.
+          </li>
+          <li>
+            <strong>Alerts:</strong> if you allow notifications we keep a
+            notification token for your phone and send alerts through Google
+            Firebase Cloud Messaging. Signing out stops them.
+          </li>
+          <li>
+            <strong>Bus location:</strong> the app shows where the school bus is
+            during its trip. It does not read the location of your phone or of
+            your child.
+          </li>
+          <li>
+            <strong>Share links:</strong> a link you share shows the bus during
+            its trip to anyone who has the link. It does not show your
+            child&apos;s name, class or any phone number. You can stop a link at
+            any time in the app.
+          </li>
+          <li>
+            Maps are provided by the Google Maps SDK, as described above for the
+            Ashwa mobile app. The app has no advertising and no third-party
+            analytics.
+          </li>
+        </ul>
+        <p>
+          Your school and its transport staff can see these details. To correct
+          or remove them, ask your school or write to us.
+        </p>
       </LegalSection>
 
       <LegalSection id="website" title="This website">
@@ -179,8 +234,18 @@ export default function PrivacyPage() {
 
       <LegalSection id="children" title="Children">
         <p>
-          The Services are for businesses and are not intended for anyone under
-          18. We do not knowingly collect personal data from children.
+          The Services are for organizations and, in the Ashwa School Parent
+          app, for parents and guardians. They are not meant to be used by anyone
+          under 18, and we do not knowingly collect personal data directly from
+          children.
+        </p>
+        <p>
+          When a school uses Ashwa for its buses, it gives us limited details
+          about its students: name, class, route and stop. The school is
+          responsible for having the consent of a parent or guardian. We use
+          these details only to run the school&apos;s bus service and to show a
+          child&apos;s bus to their own parents and the school. We do not use
+          them for advertising or profiling, and we do not sell them.
         </p>
       </LegalSection>
 
