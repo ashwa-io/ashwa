@@ -16,6 +16,11 @@ const BODY = encodeURIComponent(
   "Organization code:\nUsername:\n\nPlease delete my Ashwa account and its personal data."
 );
 
+const PARENT_SUBJECT = encodeURIComponent("Delete my parent account");
+const PARENT_BODY = encodeURIComponent(
+  "School name:\nPhone number I sign in with:\n\nPlease delete my Ashwa School Parent account."
+);
+
 export default function DeleteAccountPage() {
   return (
     <LegalPage
@@ -23,8 +28,8 @@ export default function DeleteAccountPage() {
       title="Delete your Ashwa account"
       intro={
         <p>
-          This page explains how to delete your account for the Ashwa app and
-          platform, provided by Ashwa ({CONTACT.address}).
+          This page explains how to delete your account for the Ashwa app, the
+          Ashwa School Parent app and the Ashwa platform, provided by Ashwa ({CONTACT.address}).
         </p>
       }
     >
@@ -48,6 +53,28 @@ export default function DeleteAccountPage() {
         <p>
           You can also ask your organization&apos;s Ashwa administrator to
           delete your account directly from the Ashwa dashboard.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="parents" title="Parents using Ashwa School Parent">
+        <ol>
+          <li>
+            Ask your school to remove you as a parent, or email{" "}
+            <a href={`mailto:${CONTACT.email}?subject=${PARENT_SUBJECT}&body=${PARENT_BODY}`}>
+              {CONTACT.email}
+            </a>{" "}
+            with your school&apos;s name and the phone number you sign in with.
+          </li>
+          <li>
+            We confirm the request with you and your school, then delete your
+            account within 30 days.
+          </li>
+        </ol>
+        <p>
+          We delete your name, phone number, email address, PIN, notification
+          token, alerts and share links. Your child&apos;s student record belongs
+          to the school and stays until the school removes it or stops using
+          Ashwa.
         </p>
       </LegalSection>
 
