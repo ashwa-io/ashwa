@@ -18,7 +18,7 @@ const BODY = encodeURIComponent(
 
 const PARENT_SUBJECT = encodeURIComponent("Delete my parent account");
 const PARENT_BODY = encodeURIComponent(
-  "School name:\nPhone number I sign in with:\n\nPlease delete my Ashwa School Parent account."
+  "School name:\nPhone number I sign in with:\n\nPlease delete my Ashwa Parent account."
 );
 
 export default function DeleteAccountPage() {
@@ -29,7 +29,7 @@ export default function DeleteAccountPage() {
       intro={
         <p>
           This page explains how to delete your account for the Ashwa app, the
-          Ashwa School Parent app and the Ashwa platform, provided by Ashwa ({CONTACT.address}).
+          Ashwa Parent app and the Ashwa platform, provided by Ashwa ({CONTACT.address}).
         </p>
       }
     >
@@ -56,7 +56,7 @@ export default function DeleteAccountPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="parents" title="Parents using Ashwa School Parent">
+      <LegalSection id="parents" title="Parents using Ashwa Parent">
         <ol>
           <li>
             Ask your school to remove you as a parent, or email{" "}

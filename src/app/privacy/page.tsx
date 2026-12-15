@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           This policy explains what information Ashwa (&quot;we&quot;,
           &quot;us&quot;) handles when you use the ashwa.io website, the Ashwa
           vehicle tracking platform (the web dashboard and API), the Ashwa
-          mobile app and the Ashwa School Parent app for Android and iOS
+          mobile app and the Ashwa Parent app for Android and iOS
           (together, the &quot;Services&quot;).
         </p>
       }
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection id="parent-app" title="The Ashwa School Parent app">
+      <LegalSection id="parent-app" title="The Ashwa Parent app">
         <p>
           This app is for parents and guardians whose school uses Ashwa for its
           buses. The school decides who can use it and enters the details below.
@@ -234,7 +234,7 @@ export default function PrivacyPage() {
 
       <LegalSection id="children" title="Children">
         <p>
-          The Services are for organizations and, in the Ashwa School Parent
+          The Services are for organizations and, in the Ashwa Parent
           app, for parents and guardians. They are not meant to be used by anyone
           under 18, and we do not knowingly collect personal data directly from
           children.
