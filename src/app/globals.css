@@ -259,12 +259,6 @@
 
 /* Motion that needs no script. Everything here is visible and finished by default:
    browsers without scroll-driven animations, and visitors who ask for less motion, get the still page. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(var(--reveal-y, 12px));
-  }
-}
 @keyframes story-line {
   from {
     transform: scaleY(0);
@@ -283,16 +277,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* Fades up over the first stretch of its way into the screen. Phones travel half as far. */
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 22%;
-    }
     @media (min-width: 64rem) {
-      .reveal {
-        --reveal-y: 24px;
-      }
       /* "How Ashwa works": tied to a reading line about two thirds down the screen.
          The line is drawn to it, and each step lights up as it crosses. Desktop only. */
       .story-line,

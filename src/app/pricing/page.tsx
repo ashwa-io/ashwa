@@ -64,6 +64,7 @@ export default function PricingPage() {
             {PARTS.map((p, i) => (
               <Reveal
                 key={p.title}
+                delay={i * 0.08}
                 className={
                   i === 1
                     ? "on-ink flex flex-col rounded-2xl p-8"
