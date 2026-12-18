@@ -86,8 +86,8 @@ const doc: PageDoc = {
       body: "Receive events such as geofence entry or trip status in your systems as they occur.",
     },
     {
-      title: "Data hosted in India",
-      body: "The platform is hosted in India. Users sign in with an organisation code or with Google.",
+      title: "Sign-in you control",
+      body: "Users sign in with an organisation code or with Google.",
     },
   ],
   showcase: [
@@ -168,7 +168,7 @@ const doc: PageDoc = {
     },
     {
       q: "Where is our fleet data hosted?",
-      a: "Ashwa is hosted in India. If your organisation has specific requirements on data handling or access, raise them during scoping and we will explain how the platform is set up and what can be arranged.",
+      a: "If your organisation has specific requirements on data handling or access, raise them during scoping and we will explain how the platform is set up and what can be arranged.",
     },
     {
       q: "Can you build something specific to our operation?",

@@ -182,7 +182,7 @@ const doc: PageDoc = {
     },
     {
       q: "Where is our fleet data hosted?",
-      a: "Ashwa is hosted in India. Access is controlled by the roles and permissions you define, and users sign in with an organisation code or with Google. If your information security team has a questionnaire, send it to us and we will answer it point by point.",
+      a: "We explain hosting and data handling during scoping. Access is controlled by the roles and permissions you define, and users sign in with an organisation code or with Google. If your information security team has a questionnaire, send it to us and we will answer it point by point.",
     },
   ],
   related: [

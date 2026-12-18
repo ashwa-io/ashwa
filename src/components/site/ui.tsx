@@ -208,7 +208,7 @@ export function CardLink({
     <Link
       href={href}
       className={cn(
-        "group flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground",
+        "group flex flex-col rounded-2xl border border-border bg-card p-6 transition-[translate,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-foreground hover:shadow-lift",
         className,
       )}
     >

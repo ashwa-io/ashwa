@@ -9,7 +9,7 @@ import { siteFaqs } from "@/content/faqs";
 export const metadata: Metadata = pageMeta(
   "/pricing",
   "Ashwa pricing: GPS tracking and fleet management quote",
-  "Ashwa is priced to be among the most affordable in India: a device cost, a low prepaid tracking recharge per vehicle and add-on modules. Ask for a quote.",
+  "Ashwa is priced to be among the most affordable: a device cost, a low prepaid tracking recharge per vehicle and add-on modules. Ask for a quote.",
 );
 
 const PARTS = [
@@ -47,7 +47,7 @@ export default function PricingPage() {
       <PageHero
         crumbs={[{ name: "Pricing", href: "/pricing" }]}
         title="Pay for the vehicles and modules you use"
-        lede="Ashwa is priced to be among the most affordable fleet platforms in India. There is no single price list because no two fleets take the same set. Here is exactly how a quote is built, so nothing in it surprises you."
+        lede="Ashwa is priced to be among the most affordable fleet platforms. There is no single price list because no two fleets take the same set. Here is exactly how a quote is built, so nothing in it surprises you."
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/demo">Get an itemised quote</ButtonLink>
@@ -64,7 +64,6 @@ export default function PricingPage() {
             {PARTS.map((p, i) => (
               <Reveal
                 key={p.title}
-                delay={i * 0.08}
                 className={
                   i === 1
                     ? "on-ink flex flex-col rounded-2xl p-8"

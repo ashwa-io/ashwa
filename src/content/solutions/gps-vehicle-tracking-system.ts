@@ -120,7 +120,6 @@ const doc: PageDoc = {
         "Wired trackers for trucks, buses and cars",
         "OBD trackers that plug in without wiring",
         "Battery-powered units for trailers and unpowered assets",
-        "Tracking data hosted on servers in India",
       ],
       visual: "device",
     },

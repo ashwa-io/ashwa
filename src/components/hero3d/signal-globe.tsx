@@ -235,7 +235,7 @@ export function SignalGlobe({ fallback, className }: { fallback: ReactNode; clas
     <div
       ref={host}
       role="img"
-      aria-label="Animated globe: vehicle positions across India light up as each one reports in."
+      aria-label="Animated globe: vehicle positions light up as each one reports in."
       className={cn("relative aspect-square sm:aspect-[16/11]", className)}
     >
       <span

@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
 import { LogoWithText } from "@/components/logo";
 import { GridTraffic } from "@/components/site/grid-traffic";
+import { useSlide } from "@/lib/use-slide";
 import { cn } from "@/lib/utils";
 
 export interface NavLink {
@@ -24,7 +24,8 @@ export interface NavGroup {
   feature: { kicker: string; title: string; body: string; href: string; cta: string };
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const under = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
 export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: string }) {
   const pathname = usePathname();
@@ -72,6 +73,18 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
   };
 
   const active = groups.find((g) => g.label === open);
+  // The panel keeps its last content while it fades out, and the phone menu is built on first open.
+  const [shown, setShown] = useState<NavGroup>();
+  if (active && active !== shown) setShown(active);
+  const [menuBuilt, setMenuBuilt] = useState(false);
+  if (mobile && !menuBuilt) setMenuBuilt(true);
+
+  // The underline rests on the section you are in and slides to the menu you open.
+  const here =
+    pathname === "/pricing"
+      ? "Pricing"
+      : groups.find((g) => under(pathname, g.href) || g.links.some((l) => under(pathname, l.href)))?.label;
+  const [bar, line] = useSlide<HTMLUListElement>(`[data-nav="${open ?? here ?? ""}"]`);
 
   return (
     <header
@@ -100,13 +113,14 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul ref={bar} className="relative flex items-center gap-1">
             {groups.map((g) => (
               <li key={g.label}>
                 <button
                   type="button"
                   aria-expanded={open === g.label}
                   aria-controls="mega-panel"
+                  data-nav={g.label}
                   onMouseEnter={() => {
                     hold();
                     setOpen(g.label);
@@ -131,12 +145,23 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
             <li>
               <Link
                 href="/pricing"
+                data-nav="Pricing"
+                aria-current={pathname === "/pricing" ? "page" : undefined}
                 onMouseEnter={() => setOpen(null)}
                 className="rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors hover:bg-foreground/5"
               >
                 Pricing
               </Link>
             </li>
+            <li
+              aria-hidden="true"
+              style={line ? { width: line.width - 28, translate: `${line.left + 14}px` } : undefined}
+              className={cn(
+                "pointer-events-none absolute -bottom-1 left-0 h-0.5 rounded-full bg-primary transition-[translate,width,opacity] duration-300",
+                EASE,
+                line ? "opacity-100" : "opacity-0",
+              )}
+            />
           </ul>
         </nav>
 
@@ -168,34 +193,25 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
         </div>
       </div>
 
-      <AnimatePresence>
-        {active ? (
-          <motion.div
-            id="mega-panel"
-            key="mega"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: EASE }}
-            className="absolute inset-x-0 top-full hidden max-h-[calc(100svh-4.25rem)] overflow-y-auto border-b border-border bg-background shadow-float lg:block"
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.label}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.14 }}
-                className="wrap grid grid-cols-[1fr_20rem] gap-10 py-9"
-              >
+      <div
+        id="mega-panel"
+        inert={!active}
+        className={cn(
+          "absolute inset-x-0 top-full hidden max-h-[calc(100svh-4.25rem)] overflow-y-auto border-b border-border bg-background shadow-float transition-[opacity,translate,visibility] duration-200 lg:block",
+          EASE,
+          active ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
+        )}
+      >
+        {shown ? (
+          <div key={shown.label} className="wrap grid grid-cols-[1fr_20rem] gap-10 py-9 animate-in fade-in-0 duration-150">
                 <div>
                   <div className="flex items-baseline justify-between gap-6 border-b border-border pb-4">
-                    <p className="max-w-xl text-[0.95rem] text-muted-foreground">{active.intro}</p>
+                    <p className="max-w-xl text-[0.95rem] text-muted-foreground">{shown.intro}</p>
                     <Link
-                      href={active.href}
+                      href={shown.href}
                       className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium"
                     >
-                      All {active.label.toLowerCase()}
+                      All {shown.label.toLowerCase()}
                       <ArrowRight
                         aria-hidden="true"
                         className="size-4 transition-transform group-hover:translate-x-1"
@@ -203,7 +219,7 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
                     </Link>
                   </div>
                   <ul className="mt-3 grid grid-cols-3 gap-x-6">
-                    {active.links.map((l) => (
+                    {shown.links.map((l) => (
                       <li key={l.href}>
                         <Link
                           href={l.href}
@@ -227,45 +243,41 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
                   </ul>
                 </div>
                 <Link
-                  href={active.feature.href}
+                  href={shown.feature.href}
                   className="on-ink grid-lines group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6"
                 >
-                  <GridTraffic count={2} speed={0.6} />
+                  {active ? <GridTraffic count={2} speed={0.6} /> : null}
                   <div className="relative">
-                    <p className="eyebrow text-ink-muted">{active.feature.kicker}</p>
+                    <p className="eyebrow text-ink-muted">{shown.feature.kicker}</p>
                     <p className="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight">
-                      {active.feature.title}
+                      {shown.feature.title}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                      {active.feature.body}
+                      {shown.feature.body}
                     </p>
                   </div>
                   <span className="relative mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                    {active.feature.cta}
+                    {shown.feature.cta}
                     <ArrowRight
                       aria-hidden="true"
                       className="size-4 transition-transform group-hover:translate-x-1"
                     />
                   </span>
                 </Link>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
+          </div>
         ) : null}
-      </AnimatePresence>
+      </div>
 
-      <AnimatePresence>
-        {mobile ? (
-          <motion.div
+      <div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
             // Positioned from the header, not the viewport: the header's backdrop blur makes it
             // the containing block for fixed children, which would squash a `fixed` menu to nothing.
-            className="absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain bg-background lg:hidden"
+            className={cn(
+              "absolute inset-x-0 top-full h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain bg-background transition-[opacity,visibility] duration-200 lg:hidden",
+              mobile ? "visible opacity-100" : "invisible opacity-0",
+            )}
           >
+        {menuBuilt ? (
             <nav aria-label="Mobile" className="wrap pb-10 pt-2">
               {groups.map((g) => (
                 <details key={g.label} className="group border-b border-border">
@@ -319,9 +331,8 @@ export function HeaderNav({ groups, appUrl }: { groups: NavGroup[]; appUrl: stri
                 </a>
               </div>
             </nav>
-          </motion.div>
         ) : null}
-      </AnimatePresence>
+      </div>
     </header>
   );
 }

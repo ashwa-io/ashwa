@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
  * Plain three.js, loaded on the client only: the hero copy is server-rendered.
  */
 
-/** Phones and touch screens get a still of the map instead of the live scene. */
-export const STILL_QUERY = "(max-width: 767px), (pointer: coarse)";
+/** Phone-sized screens get a still of the map instead of the live scene. Touch laptops and tablets get the live one. */
+export const STILL_QUERY = "(max-width: 767px)";
 
 type Kind = "truck" | "bus" | "suv" | "sports";
 

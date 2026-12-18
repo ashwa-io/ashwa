@@ -151,7 +151,6 @@ export default function Home() {
               <li>Devices and software</li>
               <li>{products.length} modules</li>
               <li>Web and mobile</li>
-              <li>Hosted in India</li>
             </ul>
           </div>
         </div>
@@ -170,7 +169,7 @@ export default function Home() {
               More than a dot on a map. A tracking ecosystem you shape around your work.
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+          <Reveal className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
               Most tracking products stop at showing where a vehicle is. The harder questions come
               next: what did that trip earn, which permit lapses this month, did the bus reach every
@@ -220,7 +219,7 @@ export default function Home() {
           <Reveal className="mt-12">
             <Link
               href={`/solutions/${solutions[0].slug}`}
-              className="group grid items-center gap-8 rounded-2xl border border-border bg-card p-6 transition-[border-color,box-shadow] duration-200 hover:border-foreground/40 hover:shadow-lift lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-10"
+              className="group grid items-center gap-8 rounded-2xl border border-border bg-card p-6 transition-[translate,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-foreground/40 hover:shadow-lift lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-10"
             >
               <span>
                 <span className="display-3 block">{solutions[0].name}</span>
@@ -393,10 +392,18 @@ export default function Home() {
               Devices we work with
             </ButtonLink>
           </div>
-          <ol className="divide-y divide-border border-y border-border">
+          {/* On desktop the red line draws down the steps as you scroll (`.story-*` in globals.css). */}
+          <ol className="relative divide-y divide-border border-y border-border lg:ml-8">
+            <li aria-hidden="true" className="absolute inset-y-0 -left-8 hidden w-px border-0 bg-border lg:block">
+              <span className="story-line absolute inset-y-0 -left-px block w-[3px] origin-top rounded-full bg-primary" />
+            </li>
             {STEPS.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-4 py-7">
-                <span className="font-display text-3xl font-semibold tracking-tight text-primary">{i + 1}</span>
+              <li key={s.title} className="relative grid grid-cols-[3rem_1fr] gap-4 py-7">
+                <span
+                  aria-hidden="true"
+                  className="story-dot absolute -left-8 top-[2.55rem] hidden size-2.5 -translate-x-1/2 rounded-full bg-primary ring-4 ring-card lg:block"
+                />
+                <span className="story-num font-display text-3xl font-semibold tracking-tight text-primary">{i + 1}</span>
                 <span>
                   <h3 className="font-display text-xl font-semibold tracking-tight">{s.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{s.body}</p>

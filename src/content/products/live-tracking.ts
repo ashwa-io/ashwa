@@ -110,7 +110,7 @@ const doc: PageDoc = {
     },
     {
       title: "From tracker to map, in plain terms",
-      body: "The device in the vehicle reads its position from GPS satellites and sends it over the mobile network to Ashwa servers hosted in India. The map updates when the report arrives. We work with widely used tracker families and onboard new models on request.",
+      body: "The device in the vehicle reads its position from GPS satellites and sends it over the mobile network to Ashwa's servers. The map updates when the report arrives. We work with widely used tracker families and onboard new models on request.",
       bullets: [
         "Works with Concox GT06-protocol, JT/T 808 and Teltonika trackers",
         "Wired, OBD and battery-powered device options to choose from",

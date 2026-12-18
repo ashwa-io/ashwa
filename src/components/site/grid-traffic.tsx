@@ -126,7 +126,8 @@ export function GridTraffic({ count = 4, speed = 1, className = "inset-0" }: { c
           key={k}
           src={`/images/vehicles/${KINDS[k % KINDS.length]}.svg`}
           alt=""
-          className="absolute left-0 top-0 h-8 w-auto opacity-0 will-change-transform"
+          // Half the traffic on phones.
+          className={cn("absolute left-0 top-0 h-8 w-auto opacity-0 will-change-transform", k % 2 === 1 && "max-md:hidden")}
         />
       ))}
     </div>

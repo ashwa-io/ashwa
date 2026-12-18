@@ -6,7 +6,7 @@ export const siteFaqs: { group: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is Ashwa?",
-        a: "Ashwa is an India-based GPS vehicle tracking, fleet management and transportation platform. You fit GPS devices in your vehicles and use the web and mobile apps to see them live, review history, manage trips, maintenance and drivers, and add modules such as school transport or rentals as you need them.",
+        a: "Ashwa is a GPS vehicle tracking, fleet management and transportation platform. You fit GPS devices in your vehicles and use the web and mobile apps to see them live, review history, manage trips, maintenance and drivers, and add modules such as school transport or rentals as you need them.",
       },
       {
         q: "Who is Ashwa meant for?",
@@ -72,7 +72,7 @@ export const siteFaqs: { group: string; items: Faq[] }[] = [
       },
       {
         q: "Where is my data stored and who can see it?",
-        a: "Ashwa is hosted in India. Within your organisation, access is controlled by roles with granular permissions, so a branch manager, accountant or supervisor sees only what their role allows. Shared tracking links expose a single trip and nothing else.",
+        a: "Within your organisation, access is controlled by roles with granular permissions, so a branch manager, accountant or supervisor sees only what their role allows. Shared tracking links expose a single trip and nothing else.",
       },
     ],
   },
@@ -106,7 +106,7 @@ export const siteFaqs: { group: string; items: Faq[] }[] = [
     items: [
       {
         q: "How is Ashwa priced?",
-        a: "Pricing is by quote, and we keep it among the most affordable in India. You pay for the GPS device, then a prepaid tracking recharge for each vehicle. Add-on modules are billed separately, so you pay only for what you use. The quote depends on your vehicle count, device types and chosen modules.",
+        a: "Pricing is by quote, and we keep it among the most affordable. You pay for the GPS device, then a prepaid tracking recharge for each vehicle. Add-on modules are billed separately, so you pay only for what you use. The quote depends on your vehicle count, device types and chosen modules.",
       },
       {
         q: "Why is there no price list on the website?",
