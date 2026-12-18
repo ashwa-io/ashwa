@@ -169,7 +169,7 @@ export default function Home() {
               More than a dot on a map. A tracking ecosystem you shape around your work.
             </h2>
           </Reveal>
-          <Reveal className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+          <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
               Most tracking products stop at showing where a vehicle is. The harder questions come
               next: what did that trip earn, which permit lapses this month, did the bus reach every
