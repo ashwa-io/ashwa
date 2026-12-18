@@ -4,7 +4,6 @@ import { Bebas_Neue, Bricolage_Grotesque, Caveat, Geist, Geist_Mono } from "next
 import "./globals.css";
 import { Header } from "@/sections/header";
 import { Footer } from "@/sections/footer";
-import { MotionProvider } from "@/components/site/reveal";
 import { Analytics } from "@/components/site/analytics";
 
 const bebasNeue = Bebas_Neue({
@@ -77,7 +76,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ashwa — Smart Vehicle Tracking for Indian fleets",
+        alt: "Ashwa: GPS vehicle tracking and fleet management",
       },
     ],
   },
@@ -188,11 +187,9 @@ export default function RootLayout({
         />
       </head>
       <body className={`${bebasNeue.variable} ${caveat.variable} ${display.variable} ${body.variable} ${mono.variable} antialiased`}>
-        <MotionProvider>
-          <Header />
-          <div id="main">{children}</div>
-          <Footer />
-        </MotionProvider>
+        <Header />
+        <div id="main">{children}</div>
+        <Footer />
         <Analytics />
       </body>
     </html>

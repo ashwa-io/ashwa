@@ -169,7 +169,7 @@ const doc: PageDoc = {
     },
     {
       q: "Where is our data hosted?",
-      a: "Ashwa is hosted in India. Each organisation's data is kept apart from every other organisation's, and within yours, access is governed by the roles and permissions you set for your own staff.",
+      a: "Each organisation's data is kept apart from every other organisation's, and within yours, access is governed by the roles and permissions you set for your own staff.",
     },
   ],
   related: [

@@ -15,7 +15,7 @@ const BELIEFS = [
     body: "A school does not need trip profit. A transporter does not need a parent app. So the platform is modules, and each customer switches on their own set.",
   },
   {
-    title: "Built on Indian roads, for Indian fleets",
+    title: "Built for real roads, not ideal ones",
     body: "Patchy signal, long hauls, permits by state, diesel bought in cash. We design for the conditions our customers actually drive in.",
   },
   {
@@ -30,7 +30,7 @@ export default function About() {
       <PageHero
         crumbs={[{ name: "About", href: "/about" }]}
         title="We got tired of fleet owners not knowing where their vehicles were"
-        lede="So we built a tracking platform for the way vehicles are really run in India, and kept adding the parts operators asked for next."
+        lede="So we built a tracking platform for the way vehicles are really run, and kept adding the parts operators asked for next."
       />
 
       <section aria-labelledby="story-title" className="py-20 md:py-28">
@@ -79,7 +79,7 @@ export default function About() {
           <SectionHeader title={<span id="where-title">Based in {CONTACT.address.split(",")[0]}</span>} />
           <div>
             <p className="lede">
-              Our team works from {CONTACT.address}. Customer data stays on servers in India.
+              Our team works from {CONTACT.address}.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact">Get in touch</ButtonLink>
