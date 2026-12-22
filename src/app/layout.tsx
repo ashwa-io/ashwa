@@ -138,8 +138,8 @@ const jsonLd = {
       },
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Raipur",
-        addressRegion: "Chhattisgarh",
+        addressLocality: "Delhi",
+        addressRegion: "Delhi",
         addressCountry: "IN",
       },
       contactPoint: {

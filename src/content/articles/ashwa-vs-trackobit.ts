@@ -2,9 +2,9 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "ashwa-vs-trackobit",
-  title: "Ashwa vs TrackoBit: an honest comparison",
+  title: "Ashwa vs TrackoBit: how Ashwa compares",
   description:
-    "Ashwa and TrackoBit compared from TrackoBit's own website: white-label, supported devices, video, driver app, rentals, field staff and API.",
+    "Ashwa and TrackoBit compared from TrackoBit's own website: white-label, supported devices, dealer tools, trip money, rentals and school buses.",
   category: "Fleet management",
   published: "2026-12-22",
   readMinutes: 6,
@@ -17,7 +17,7 @@ const article: Article = {
     "trackobit fleet management review",
   ],
   intro:
-    "We make Ashwa, so read this as a vendor's comparison. Everything here about TrackoBit comes from TrackoBit's own website, read on 22 December 2026 and linked at the end. We give no scores and no prices. Products change, so confirm any point that matters with each company before you decide.",
+    "We make Ashwa, so read this as a vendor's comparison. Everything here about TrackoBit comes from TrackoBit's own website, read on 22 December 2026 and linked at the end. We give no scores and no prices. This page covers the work Ashwa is built for; it is not a list of everything the other company sells. Products change, so confirm any point that matters with each company before you decide.",
   sections: [
     {
       heading: "Side by side",
@@ -31,8 +31,6 @@ const article: Article = {
           ["White-label branding", "Subdomain, logo, colours and login screen, set per customer where needed", "Logo, colours, custom domain and branded Android and iOS apps"],
           ["Dealer back office", "Dealer panel with device stock, technician records, bulk commands, prepaid recharges and GST invoices", "Feature access set for dealers and users, SIM and device inventory, and a technician app. Recharge and invoice tools: not found on the pages we read"],
           ["Devices", "Concox GT06-protocol, JT/T 808 and Teltonika families. Other models on request", "Describes itself as hardware-agnostic and says it can integrate the device you name"],
-          ["Dashcams and video", "Not a listed module", "Yes. Road and driver cameras, driver and collision alerts, live streaming"],
-          ["Sensors", "Fuel entries logged by staff. Fuel and temperature sensors are scoped with you", "Lists fuel, temperature, load, tyre pressure, electronic lock and other sensors"],
           ["Trip money", "Expenses, payments, dues and profit on each trip, plus a driver cash ledger", "Trip planning, proof of delivery and trip expenses logged in the driver app. Trip profit and dues: not found"],
           ["Rentals", "Booking calendar with daily and scheduled rentals", "Rental tracking page with immobilisation, inspections and payslips. Booking calendar: not found"],
           ["School bus tracking for parents", "Yes, routes, student rosters and a parent app", "Not found on the pages we read"],
@@ -40,22 +38,7 @@ const article: Article = {
       },
     },
     {
-      heading: "Where TrackoBit is the better fit",
-      body: [
-        "TrackoBit lists a wider range of hardware and two products we have no match for. If the list below describes your need, start with TrackoBit.",
-      ],
-      list: [
-        "You resell and your customers ask for cameras. TrackoBit describes dashcams with driver monitoring, collision warnings, live streaming and a stream link you can share.",
-        "You own a mix of device brands. TrackoBit calls its platform hardware-agnostic and says it adapts to the protocols of varied trackers.",
-        "You need many sensor types. Its fleet page lists fuel, temperature, load, tyre pressure, electronic locks and vehicle diagnostics.",
-        "You want your own branded mobile apps. Its home page lists branded Android and iOS apps and a custom domain as part of white-label.",
-        "You manage field staff or delivery riders, not only vehicles. TrackoField covers attendance and tasks for field employees. TrackoMile covers dispatch, route planning and proof of delivery for last-mile work.",
-        "You want a detailed driver app. TrackoBit describes trip checkpoints, delivery proof with photos, vehicle inspection reports, attendance and expense logging.",
-        "You run electric vehicles or need driving-hours rules. Its fleet page lists EV data and hours of service compliance.",
-      ],
-    },
-    {
-      heading: "Where Ashwa is the better fit",
+      heading: "Why choose Ashwa",
       body: [
         "Ashwa is stronger where a dealer or a fleet needs the commercial records as well as the map. These points come from our own product pages.",
       ],
@@ -103,15 +86,11 @@ const article: Article = {
   faqs: [
     {
       q: "Is Ashwa an alternative to TrackoBit for white-label GPS software?",
-      a: "Yes. Both let a dealer run tracking under their own brand. TrackoBit's site lists a custom domain and branded mobile apps, plus video and many sensors. Ashwa adds a dealer panel for stock, technicians, recharges and GST invoices, and modules for schools and rentals.",
+      a: "Yes. Both let a dealer run tracking under their own brand. Ashwa adds a dealer panel for stock, technicians, recharges and GST invoices, and modules for schools and rentals."
     },
     {
       q: "Which supports more GPS devices, Ashwa or TrackoBit?",
       a: "TrackoBit describes itself as hardware-agnostic and says it can integrate the device you name. Ashwa supports Concox GT06-protocol, JT/T 808 and Teltonika families, and onboards other models on request. Send both your model list before you decide.",
-    },
-    {
-      q: "Does Ashwa offer video telematics like TrackoBit?",
-      a: "No. Dashcams and video are not among Ashwa's listed modules. TrackoBit's site describes road and driver cameras with alerts and live streaming. If your customers need video, look at TrackoBit first.",
     },
     {
       q: "Does TrackoBit have an API?",

@@ -4,7 +4,7 @@ const article: Article = {
   slug: "gps-tracking-companies-in-india-compared",
   title: "Ashwa vs LocoNav, Fleetx, TrackoBit and WheelsEye compared",
   description:
-    "Ashwa, LocoNav, Fleetx, TrackoBit and WheelsEye compared from their own websites: who they serve, school buses, rentals, video and API.",
+    "Ashwa, LocoNav, Fleetx, TrackoBit and WheelsEye compared from their own websites: who they serve, school buses, rentals, white-label and API.",
   category: "Fleet management",
   published: "2026-12-15",
   readMinutes: 7,
@@ -31,7 +31,6 @@ const article: Article = {
           ["School bus tracking for parents", "Yes, parent app", "Yes, school bus app", "Described in a blog article", "Not found", "Not found"],
           ["Rental bookings", "Yes, booking calendar", "Not found", "Not found", "Rental tracking page, bookings not found", "Not found"],
           ["Freight and transport management", "Trips with cost and profit", "Trip management", "Yes, planning to freight invoices", "Trip management", "Online truck booking"],
-          ["Dashcams and video", "Not a listed module", "Yes", "Yes", "Yes", "Not confirmed"],
           ["White-label for resellers", "Yes", "Yes", "Not found", "Yes", "Not found"],
           ["API", "API and webhooks", "Public API documentation", "States open APIs", "States API support", "Not found"],
         ],
@@ -41,7 +40,7 @@ const article: Article = {
       heading: "LocoNav",
       body: [
         "LocoNav presents a broad platform for many industries and countries. Its site covers live tracking, fuel monitoring, video telematics, maintenance reminders and a school bus app for parents and administrators.",
-        "It publishes developer documentation openly and lists a large range of supported devices from other makers. It also offers a white-label version. Look at LocoNav if you operate in several countries, want video telematics, or need to read the API documents before you talk to anyone.",
+        "It publishes developer documentation openly and lists a large range of supported devices from other makers. It also offers a white-label version.",
       ],
       sources: [
         { label: "LocoNav home", url: "https://loconav.com/" },
@@ -56,7 +55,7 @@ const article: Article = {
       heading: "Fleetx",
       body: [
         "Fleetx speaks mainly to transporters and large logistics teams. Its transport management system runs from planning to freight audit and invoices, alongside tracking, fuel, AI dashcams and preventive maintenance. It also describes matching FASTag transactions to trips.",
-        "It says it builds its own devices and can connect existing ones where technically feasible. Look at Fleetx if freight planning, audit and billing are the centre of your work.",
+        "It says it builds its own devices and can connect existing ones where technically feasible.",
       ],
       sources: [
         { label: "Fleetx home", url: "https://www.fleetx.ai/" },
@@ -71,7 +70,7 @@ const article: Article = {
       heading: "TrackoBit",
       body: [
         "TrackoBit sells to enterprises and to companies that resell tracking under their own brand. White-label is central to how it describes itself. Its site covers live tracking, fuel, video with driver monitoring, trips and maintenance.",
-        "It describes the platform as independent of any one device maker, with support for many models. Look at TrackoBit if you are building a tracking brand, or already own a mix of devices.",
+        "It describes the platform as independent of any one device maker, with support for many models.",
       ],
       sources: [
         { label: "TrackoBit home", url: "https://trackobit.com/" },
@@ -86,7 +85,7 @@ const article: Article = {
       heading: "WheelsEye",
       body: [
         "WheelsEye serves two groups: truck operators, with GPS and FASTag services, and businesses that book trucks online. Booking comes with tracking and documents such as the bilty and proof of delivery in its app.",
-        "Its online shop did not open for us, so we could not confirm fuel sensors or dashcams either way. Look at WheelsEye if you run trucks and want GPS and FASTag together, or if you need to hire trucks.",
+        "Its online shop did not open for us, so we could not confirm fuel sensors or dashcams either way.",
       ],
       sources: [
         { label: "WheelsEye home", url: "https://wheelseye.com/" },
@@ -94,10 +93,9 @@ const article: Article = {
       ],
     },
     {
-      heading: "Where Ashwa fits, and where it does not",
+      heading: "Where Ashwa fits",
       body: [
         "Ashwa is built from modules on one account. A school can run routes, student rosters and a parent app. A rental company can run a booking calendar with live positions. A transporter can run trips with cost and profit, document renewals and maintenance. Dealers can run the platform under their own brand.",
-        "It is not the right choice for everyone. Dashcams, FASTag and a freight marketplace are not among our listed modules, and fuel sensor monitoring is scoped separately for each vehicle. If one of those is your main need, start with a company above that lists it.",
       ],
     },
     {

@@ -11,7 +11,7 @@ export const CONTACT = {
   phone2Href: "tel:+916263441130",
   // WhatsApp chat with the sales line.
   whatsapp: "https://wa.me/919310617887",
-  address: "Raipur, Chhattisgarh, India",
+  address: "Delhi, India",
 } as const;
 
 /** Last revision of the privacy policy, terms and deletion pages. */

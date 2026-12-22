@@ -2,9 +2,9 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "ashwa-vs-fleetx",
-  title: "Ashwa vs Fleetx: an honest comparison",
+  title: "Ashwa vs Fleetx: how Ashwa compares",
   description:
-    "Ashwa and Fleetx compared from Fleetx's own website: transport management, transport ERP, freight audit, dashcams, fuel, integrations and API.",
+    "Ashwa and Fleetx compared from Fleetx's own website: trips and trip money, school buses, rentals, white-label, integrations and API.",
   category: "Fleet management",
   published: "2026-12-22",
   readMinutes: 6,
@@ -17,7 +17,7 @@ const article: Article = {
     "transport management software comparison",
   ],
   intro:
-    "We make Ashwa, so read this as a vendor's comparison. Everything here about Fleetx comes from Fleetx's own website, read on 22 December 2026 and linked at the end. We give no scores and no prices. Products change, so confirm any point that matters with each company before you decide.",
+    "We make Ashwa, so read this as a vendor's comparison. Everything here about Fleetx comes from Fleetx's own website, read on 22 December 2026 and linked at the end. We give no scores and no prices. This page covers the work Ashwa is built for; it is not a list of everything the other company sells. Products change, so confirm any point that matters with each company before you decide.",
   sections: [
     {
       heading: "Side by side",
@@ -28,10 +28,7 @@ const article: Article = {
         head: ["", "Ashwa", "Fleetx"],
         rows: [
           ["Product shape", "Modules on one account: tracking, trips, maintenance, school transport, rentals", "Five products: transport management system, video and camera, fleet visibility, fuel monitoring and transport ERP"],
-          ["Freight planning and audit", "Trips with load and deliver stops. No freight audit module", "Yes. Order intake from other systems, automatic trip assignment, load planning, electronic proof of delivery and freight invoice audit"],
           ["Trip money", "Expenses, payments, dues and profit on each trip, plus a driver cash ledger", "Trip, route and truck profit and loss, driver and vendor settlement, payouts, collections, and sync with Tally and Zoho"],
-          ["Dashcams and video", "Not a listed module", "Yes. Road and cabin cameras, driver event detection, live video and in-cab alerts"],
-          ["Fuel", "Fuel entries logged by staff. Sensor monitoring is scoped per vehicle", "Yes. Tank sensors, theft and pilferage alerts, and matching of fills against fuel card transactions"],
           ["School bus tracking for parents", "Yes, routes, student rosters and a parent app", "Not found on the pages we read"],
           ["Rental bookings", "Yes, booking calendar with driver assignment", "Not found on the pages we read"],
           ["White-label for dealers", "Yes, with a dealer panel", "Not found on the pages we read"],
@@ -40,22 +37,7 @@ const article: Article = {
       },
     },
     {
-      heading: "Where Fleetx is the better fit",
-      body: [
-        "Fleetx is built around transporters and the logistics teams of large shippers. If the list below describes your work, start with Fleetx.",
-      ],
-      list: [
-        "You hire transporters and check their bills. Fleetx describes a freight audit that compares invoice rates with contracted rates and checks distance against GPS and FASTag data.",
-        "You want delivery paperwork handled in the system. Its pages describe electronic proof of delivery with photos, signatures and location, and a flag on trips marked delivered without one.",
-        "You want accounting close to operations. The transport ERP page describes order booking, consignments, challans, settlements, payouts with approval steps, bill collection and sync with Tally and Zoho.",
-        "You want cameras. Fleetx describes dashcams with a cabin camera, detection of phone use, drowsiness and missing seatbelts, and alerts inside the cabin.",
-        "You want fuel sensors with reconciliation. Its fuel page describes tank sensors, theft alerts and matching each fill against fuel card transactions.",
-        "You depend on data from other systems. Fleetx lists integrations with truck makers, other telematics providers, SIM tracking, Vahan, e-way bills and FASTag transactions tracked against trips.",
-        "You want to query fleet data from AI tools. Fleetx describes a hosted connector that lets tools such as Claude and ChatGPT read its data and make approved changes.",
-      ],
-    },
-    {
-      heading: "Where Ashwa is the better fit",
+      heading: "Why choose Ashwa",
       body: [
         "Ashwa is the simpler choice when you do not need a freight desk. These points come from our own product pages.",
       ],
@@ -103,11 +85,11 @@ const article: Article = {
   faqs: [
     {
       q: "Is Ashwa an alternative to Fleetx?",
-      a: "For fleet owners who want tracking, trips, maintenance and renewals, yes. Ashwa also covers school transport, rentals and white-label for dealers. Fleetx lists a transport management system, a transport ERP, dashcams and fuel sensors, which go beyond Ashwa's listed modules.",
+      a: "Yes. Ashwa covers tracking, trips, maintenance and renewals for fleet owners, and adds school transport, rentals and white-label for dealers, which we did not find on the Fleetx pages we read."
     },
     {
       q: "Does Ashwa have a transport management system like Fleetx?",
-      a: "Ashwa has trip management: stops, stages, expenses, payments, dues and a tracking link for the customer. It does not list freight audit, payouts or accounting sync. Fleetx's site describes all three. If those are central, look at Fleetx first.",
+      a: "Ashwa has trip management: stops, stages, expenses, payments, dues, trip profit and a tracking link for the customer, with a driver cash ledger alongside."
     },
     {
       q: "Which is better for a school or a rental company?",

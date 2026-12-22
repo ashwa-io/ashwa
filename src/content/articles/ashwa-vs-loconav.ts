@@ -2,9 +2,9 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "ashwa-vs-loconav",
-  title: "Ashwa vs LocoNav: an honest comparison",
+  title: "Ashwa vs LocoNav: how Ashwa compares",
   description:
-    "Ashwa and LocoNav compared from LocoNav's own website: video, fuel sensors, school buses, trip money, white-label, hardware and API.",
+    "Ashwa and LocoNav compared from LocoNav's own website: school buses, trip money, rentals, white-label, hardware and API.",
   category: "Fleet management",
   published: "2026-12-22",
   readMinutes: 6,
@@ -17,7 +17,7 @@ const article: Article = {
     "fleet management software comparison",
   ],
   intro:
-    "We make Ashwa, so read this as a vendor's comparison. Everything here about LocoNav comes from LocoNav's own website, read on 22 December 2026 and linked at the end. We give no scores and no prices. Products change, so confirm any point that matters with each company before you decide.",
+    "We make Ashwa, so read this as a vendor's comparison. Everything here about LocoNav comes from LocoNav's own website, read on 22 December 2026 and linked at the end. We give no scores and no prices. This page covers the work Ashwa is built for; it is not a list of everything the other company sells. Products change, so confirm any point that matters with each company before you decide.",
   sections: [
     {
       heading: "Side by side",
@@ -28,8 +28,6 @@ const article: Article = {
         head: ["", "Ashwa", "LocoNav"],
         rows: [
           ["Product shape", "Modules on one account: tracking, trips, maintenance, school transport, rentals", "Separate solutions: fleet management, video telematics, fuel monitoring, EV management, e-lock and EagleAI"],
-          ["Dashcams and video", "Not a listed module", "Yes. Two-channel dashcams with road and driver alerts, cloud storage and live streaming"],
-          ["Fuel", "Fuel entries logged by staff. Sensor monitoring is scoped per vehicle", "Yes. Fuel level sensors with drain alerts and fuel reports"],
           ["Trip money", "Expenses, payments, dues and profit on each trip, plus a driver cash ledger", "Trip management is listed. Trip expenses and profit: not found on the pages we read"],
           ["School buses", "Routes, stops, student rosters and a parent app", "Parent tracking app for Android and iOS, geofence alerts for parents and admins, SOS button. Student rosters: not found"],
           ["Rental bookings", "Yes, booking calendar with driver assignment", "Not found on the pages we read"],
@@ -40,21 +38,7 @@ const article: Article = {
       },
     },
     {
-      heading: "Where LocoNav is the better fit",
-      body: [
-        "LocoNav lists more hardware-led products than we do. If one of the needs below is the centre of your work, start with LocoNav.",
-      ],
-      list: [
-        "You want cameras. LocoNav describes dashcams that watch the road and the cab, warn about collisions, close following, drowsy driving and phone use, and feed driver scorecards.",
-        "You want fuel sensors as a standard product. Its fuel page describes capacitance sensors, instant drain alerts and a full log of refuelling and drainage.",
-        "You run electric vehicles. LocoNav lists an EV management system covering state of charge, battery health and fault alarms. Ashwa has no listed EV module.",
-        "You need to lock a vehicle or a container remotely. LocoNav describes a remote lock for vehicles and an e-lock with built-in GPS. Neither is on our module list.",
-        "You operate in several countries. LocoNav says it is present in many countries and has a network of partners, and it lists industries from oil and gas to emergency services.",
-        "You want software to spot patterns for you. LocoNav describes EagleAI as a virtual fleet manager that flags unexpected stoppages, long halts inside geofences and idling habits.",
-      ],
-    },
-    {
-      heading: "Where Ashwa is the better fit",
+      heading: "Why choose Ashwa",
       body: [
         "Ashwa is stronger on the records around the vehicle: the trip, the money, the papers and the people. These points come from our own product pages.",
       ],
@@ -78,7 +62,6 @@ const article: Article = {
         "Will my current tracker model work, or must I buy new devices?",
         "For white-label: who answers my customers' support calls, and what exactly carries my brand?",
         "Can I read the API documentation before I sign?",
-        "If I add cameras or fuel sensors later, what changes on the vehicle and in the contract?",
         "What happens to my devices and my data if I leave?",
       ],
     },
@@ -105,11 +88,7 @@ const article: Article = {
   faqs: [
     {
       q: "Is Ashwa an alternative to LocoNav?",
-      a: "For some fleets, yes. Both track vehicles live and both offer white-label. Ashwa suits fleets that want trip profit, driver cash ledgers, school transport or rental bookings. LocoNav lists dashcams, fuel sensors, EV management and e-locks, which Ashwa does not list as modules.",
-    },
-    {
-      q: "Does Ashwa have dashcams like LocoNav?",
-      a: "No. Dashcams and video are not among Ashwa's listed modules. LocoNav's site describes two-channel dashcams with road and driver alerts. If video is your main need, look at LocoNav first.",
+      a: "Yes. Both track vehicles live and both offer white-label. Ashwa adds trip profit, driver cash ledgers, a renewals calendar, school transport with a parent app and rental bookings, all as modules on one account."
     },
     {
       q: "Do both Ashwa and LocoNav offer white-label GPS software?",

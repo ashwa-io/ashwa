@@ -25,7 +25,7 @@ export default function TeamGallery() {
           <InstaxImage
             className="w-[70%] max-w-60 rotate-3 md:w-60"
             src="/images/workplace.webp"
-            alt="A workspace desk at the Ashwa office in Raipur"
+            alt="A workspace desk at the Ashwa office"
             width={640}
             height={853}
             sizes="(min-width: 768px) 240px, 70vw"
@@ -38,7 +38,7 @@ export default function TeamGallery() {
             width={640}
             height={960}
             sizes="(min-width: 768px) 240px, 70vw"
-            caption="Home sweet Raipur"
+            caption="Home sweet home"
           />
         </div>
         <div className="mt-8 flex w-full flex-col items-center gap-6 md:flex-row md:justify-between md:gap-4">
