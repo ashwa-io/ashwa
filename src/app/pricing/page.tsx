@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
+import { LeadForm } from "@/components/site/lead-form";
 import { PageHero, pageMeta } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink, CtaBand, FaqList, SectionHeader } from "@/components/site/ui";
 import { DOCS } from "@/content";
 import { siteFaqs } from "@/content/faqs";
+import { CONTACT } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "/pricing",
@@ -50,7 +52,7 @@ export default function PricingPage() {
         lede="Ashwa is priced to be among the most affordable fleet platforms. There is no single price list because no two fleets take the same set. Here is exactly how a quote is built, so nothing in it surprises you."
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/demo">Get an itemised quote</ButtonLink>
+          <ButtonLink href="#quote">Get an itemised quote</ButtonLink>
           <ButtonLink href="/products" variant="secondary">
             See the {DOCS.products.length} modules
           </ButtonLink>
@@ -105,6 +107,16 @@ export default function PricingPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section id="quote" aria-labelledby="quote-title" className="scroll-mt-24 py-20 md:py-28">
+        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <SectionHeader
+            title={<span id="quote-title">Ask for your quote</span>}
+            lede="Tell us the vehicle count and what you run. We reply with the device, the tracking recharge and each module priced on its own line."
+          />
+          <LeadForm email={CONTACT.email} intent="quote" />
         </div>
       </section>
 

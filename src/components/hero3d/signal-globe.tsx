@@ -15,8 +15,8 @@ import { STILL_QUERY } from "./fleet-scene";
 
 /** Sample places. [lat, lon] in degrees. */
 const CITIES: [string, number, number][] = [
-  ["Raipur", 21.25, 81.63],
   ["Delhi", 28.61, 77.21],
+  ["Raipur", 21.25, 81.63],
   ["Mumbai", 19.08, 72.88],
   ["Bengaluru", 12.97, 77.59],
   ["Kolkata", 22.57, 88.36],

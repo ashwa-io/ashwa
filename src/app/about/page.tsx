@@ -79,7 +79,8 @@ export default function About() {
           <SectionHeader title={<span id="where-title">Based in {CONTACT.address.split(",")[0]}</span>} />
           <div>
             <p className="lede">
-              Our team works from {CONTACT.address}.
+              Our team works from {CONTACT.address}. We serve fleets all over India, and
+              white-label partners in India and abroad.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact">Get in touch</ButtonLink>

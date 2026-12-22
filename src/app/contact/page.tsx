@@ -17,6 +17,7 @@ export default function ContactPage() {
     ["Sales", "Pricing, modules and demos for your fleet.", `mailto:${CONTACT.email}`, CONTACT.email],
     ["Phone", "Speak to someone about your requirement.", CONTACT.phoneHref, CONTACT.phone],
     ["Second number", "If the first line is busy.", CONTACT.phone2Href, CONTACT.phone2],
+    ["WhatsApp", "Message the sales line.", CONTACT.whatsapp, "Chat on WhatsApp"],
   ];
   return (
     <main>

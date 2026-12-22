@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 export const metadata: Metadata = pageMeta(
   "/about",
   "About Ashwa: the team behind the tracking platform",
-  "Ashwa is a GPS tracking and fleet management platform built in Raipur, India. Meet the team and the ideas behind a platform made of modules you combine.",
+  "Ashwa is a GPS tracking and fleet management platform based in Delhi. Meet the team and the ideas behind a platform made of modules you combine.",
 );
 
 export default function AboutLayout({ children }: { children: ReactNode }) {
