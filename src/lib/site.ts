@@ -4,8 +4,11 @@ export const SITE_NAME = "Ashwa";
 
 export const CONTACT = {
   email: "hello@ashwa.io",
-  phone: "+91 6263441130",
-  phoneHref: "tel:+916263441130",
+  // Sales line first; the second number is the fallback.
+  phone: "+91 9310617887",
+  phoneHref: "tel:+919310617887",
+  phone2: "+91 6263441130",
+  phone2Href: "tel:+916263441130",
   address: "Raipur, Chhattisgarh, India",
 } as const;
 

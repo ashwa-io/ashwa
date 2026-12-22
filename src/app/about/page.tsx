@@ -48,7 +48,7 @@ export default function About() {
               answer became a module. Today there are {DOCS.products.length} of them, and customers
               from transporters to schools to municipal bodies combine them in their own way.
             </p>
-            <p className="w-fit rotate-2 font-handwriting text-3xl text-primary">Shashank and Vipul</p>
+            <p className="w-fit rotate-2 font-handwriting text-3xl text-primary">Team Ashwa</p>
           </Reveal>
         </div>
       </section>

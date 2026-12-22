@@ -47,6 +47,11 @@ export function Footer() {
                   {CONTACT.phone}
                 </a>
               </p>
+              <p>
+                <a href={CONTACT.phone2Href} className="underline-offset-4 hover:underline">
+                  {CONTACT.phone2}
+                </a>
+              </p>
             </address>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
