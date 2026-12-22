@@ -145,7 +145,7 @@ const jsonLd = {
       contactPoint: {
         "@type": "ContactPoint",
         email: "hello@ashwa.io",
-        telephone: "+91-6263441130",
+        telephone: "+91-9310617887",
         contactType: "customer service",
         areaServed: "IN",
         availableLanguage: ["en", "hi"],

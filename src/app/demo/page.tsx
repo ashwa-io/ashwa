@@ -67,7 +67,11 @@ export default function DemoPage() {
               <a href={CONTACT.phoneHref} className="font-medium text-foreground underline underline-offset-4">
                 {CONTACT.phone}
               </a>{" "}
-              or write to{" "}
+              or{" "}
+              <a href={CONTACT.phone2Href} className="font-medium text-foreground underline underline-offset-4">
+                {CONTACT.phone2}
+              </a>
+              , or write to{" "}
               <a
                 href={`mailto:${CONTACT.email}`}
                 className="font-medium text-foreground underline underline-offset-4"
