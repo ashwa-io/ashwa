@@ -322,7 +322,7 @@ export const TOOLS: Tool[] = [
     kicker: "Any fleet",
     blurb: "A printable log book page: date, from, to, km, purpose, fuel and signature.",
     seo: {
-      title: "Vehicle Log Book Format: Free Printable PDF",
+      title: "Daily Vehicle Log Book Format: Free Printable PDF",
       description:
         "Print a vehicle log book page for free. Add your company, vehicle and driver, type the trips or leave blank rows to fill by hand, and download the PDF.",
     },
@@ -378,7 +378,7 @@ export const TOOLS: Tool[] = [
     kicker: "Drivers and supervisors",
     blurb: "A one-page daily walk-round check: tyres, lights, fluids, safety kit, documents.",
     seo: {
-      title: "Vehicle Inspection Checklist: Free Printable PDF",
+      title: "Daily Vehicle Inspection Checklist: Free Printable PDF",
       description:
         "Print a daily vehicle inspection checklist for free. Covers lights, tyres, fluids, brakes, safety kit and documents. Add your own items and download the PDF.",
     },
