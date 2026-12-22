@@ -48,7 +48,32 @@ export default async function ToolPage({ params }: Props) {
       </section>
 
       <div className="print:hidden">
-        <section aria-labelledby="about-title" className="border-t border-border py-20 md:py-28">
+        <section aria-labelledby="product-title" className="on-ink grid-lines">
+          <div className="wrap flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
+            <div className="max-w-2xl">
+              <h2 id="product-title" className="display-3">
+                {tool.product.body}
+              </h2>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Link
+              href={tool.product.href}
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#f4efe4] px-6 font-medium text-ink transition-colors hover:bg-white"
+            >
+              See {tool.product.label.toLowerCase()}
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <Link
+              href="/demo"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-[#cf2f1a]"
+            >
+              Book a demo
+            </Link>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-title" className="py-20 md:py-28">
           <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
             <h2 id="about-title" className="display-2">
               {tool.about.title}
@@ -90,23 +115,6 @@ export default async function ToolPage({ params }: Props) {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section aria-labelledby="product-title" className="on-ink grid-lines">
-          <div className="wrap flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
-            <div className="max-w-2xl">
-              <h2 id="product-title" className="display-3">
-                {tool.product.body}
-              </h2>
-            </div>
-            <Link
-              href={tool.product.href}
-              className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#f4efe4] px-6 font-medium text-ink transition-colors hover:bg-white"
-            >
-              See {tool.product.label.toLowerCase()}
-              <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
           </div>
         </section>
 

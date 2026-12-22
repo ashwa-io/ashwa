@@ -165,9 +165,9 @@ export default function PrivacyPage() {
           tools stays in your browser and is not sent. The site is hosted on
           Cloudflare, which processes request data such as IP addresses to
           deliver and protect the site. The enquiry form opens your own email
-          app with the details you entered, and they reach us only if you send
-          that email. We use them, and any email you write to us, only to reply
-          to your enquiry.
+          app or WhatsApp with the details you entered, and they reach us only
+          if you send that message. We use them, and anything you write to us,
+          only to reply to your enquiry.
         </p>
       </LegalSection>
 

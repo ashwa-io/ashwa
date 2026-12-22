@@ -3,6 +3,7 @@
 import { track } from "@/components/site/analytics";
 import { useState, type FormEvent } from "react";
 
+import { CONTACT } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const FIELD =
@@ -21,19 +22,22 @@ const OPERATIONS = [
   "Something else",
 ];
 
+const SUBJECT = { demo: "Demo request", partner: "Partner enquiry", quote: "Quote request", contact: "Website enquiry" };
+const SEND = { demo: "Request my demo", partner: "Send enquiry", quote: "Request my quote", contact: "Send enquiry" };
+
 /**
- * shortcut: no form backend exists yet, so this composes an email in the
- * visitor's own mail app. Swap handleSubmit for a POST when an endpoint exists.
+ * shortcut: no form backend exists yet, so this hands the details to the visitor's own
+ * email app or to WhatsApp, whichever button they press. Swap handleSubmit for a POST when an endpoint exists.
  */
-export function LeadForm({ email, intent }: { email: string; intent: "demo" | "contact" | "partner" }) {
-  const [sent, setSent] = useState(false);
+export function LeadForm({ email, intent }: { email: string; intent: keyof typeof SUBJECT }) {
+  const [sent, setSent] = useState<"email" | "whatsapp" | null>(null);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
-    const subject =
-      intent === "demo" ? "Demo request" : intent === "partner" ? "Partner enquiry" : "Website enquiry";
+    const subject = SUBJECT[intent];
+    const via = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "whatsapp" ? "whatsapp" : "email";
     const body = [
       `Name: ${get("name")}`,
       `Phone: ${get("phone")}`,
@@ -43,11 +47,15 @@ export function LeadForm({ email, intent }: { email: string; intent: "demo" | "c
       "",
       get("message"),
     ].join("\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
-      `${subject}: ${get("company") || get("name")}`,
-    )}&body=${encodeURIComponent(body)}`;
-    track("generate_lead", { intent });
-    setSent(true);
+    if (via === "whatsapp") {
+      window.open(`${CONTACT.whatsapp}?text=${encodeURIComponent(`${subject}\n${body}`)}`, "_blank", "noopener");
+    } else {
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+        `${subject}: ${get("company") || get("name")}`,
+      )}&body=${encodeURIComponent(body)}`;
+    }
+    track("generate_lead", { intent, via });
+    setSent(via);
   };
 
   return (
@@ -91,16 +99,39 @@ export function LeadForm({ email, intent }: { email: string; intent: "demo" | "c
           />
         </label>
       </div>
-      <button
-        type="submit"
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition-[background-color,transform] duration-200 hover:bg-[#cf2f1a] active:scale-[0.98] sm:w-auto"
-      >
-        {intent === "demo" ? "Request my demo" : "Send enquiry"}
-      </button>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <button
+          type="submit"
+          value="email"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 font-medium text-primary-foreground transition-[background-color,transform] duration-200 hover:bg-[#cf2f1a] active:scale-[0.98]"
+        >
+          {SEND[intent]}
+        </button>
+        <button
+          type="submit"
+          value="whatsapp"
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-foreground/20 px-6 font-medium transition-[border-color,transform] duration-200 hover:border-foreground active:scale-[0.98]"
+        >
+          Send on WhatsApp
+        </button>
+      </div>
       <p aria-live="polite" className="mt-4 text-sm text-muted-foreground">
-        {sent
-          ? `Your email app should now be open with the details filled in. If nothing opened, write to ${email}.`
-          : "This opens your email app with the details filled in, so you send it from your own address."}
+        {sent === "whatsapp"
+          ? "WhatsApp should now be open with the details filled in. Press send there to reach us."
+          : sent === "email"
+            ? `Your email app should now be open with the details filled in. If nothing opened, write to ${email}.`
+            : "The first button opens your email app, the second opens WhatsApp, each with the details filled in."}
+      </p>
+      <p className="mt-3 border-t border-border pt-4 text-sm text-muted-foreground">
+        Prefer to talk? Call{" "}
+        <a href={CONTACT.phoneHref} className="font-medium text-foreground underline underline-offset-4">
+          {CONTACT.phone}
+        </a>{" "}
+        or{" "}
+        <a href={CONTACT.phone2Href} className="font-medium text-foreground underline underline-offset-4">
+          {CONTACT.phone2}
+        </a>
+        .
       </p>
     </form>
   );
