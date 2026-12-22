@@ -13,6 +13,8 @@ const TOOLS = {
   "vehicle-inspection-checklist": dynamic(() => import("./defs/inspection-checklist")),
   "school-bus-fee-receipt": dynamic(() => import("./defs/school-fee-receipt")),
   "school-bus-fee-structure": dynamic(() => import("./defs/school-fee-structure")),
+  "fuel-mileage-calculator": dynamic(() => import("./defs/calculators").then((m) => m.MileageCalculator)),
+  "trip-cost-calculator": dynamic(() => import("./defs/calculators").then((m) => m.TripCostCalculator)),
 };
 
 export function ToolLoader({ slug }: { slug: string }) {

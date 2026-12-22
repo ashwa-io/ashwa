@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "/tools",
-  "Free Transport Document Tools: Bilty, Bills, Trip Sheets",
+  "Free Transport Tools: Bilty, Bills, Trip Sheets, Calculators",
   "Free online tools for transporters, taxi operators, rental businesses and schools: bilty, transport bill, trip sheet, rental agreement, salary slip, log book and fee receipt, as PDFs.",
 );
 
@@ -25,7 +25,13 @@ export default function ToolsPage() {
             Document makers
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {TOOLS.map((t) => (
+            {TOOLS.filter((t) => !t.calc).map((t) => (
+              <CardLink key={t.slug} href={`/tools/${t.slug}`} kicker={t.kicker} title={t.name} body={t.blurb} />
+            ))}
+          </div>
+          <h2 className="display-3 mt-16">Calculators</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.filter((t) => t.calc).map((t) => (
               <CardLink key={t.slug} href={`/tools/${t.slug}`} kicker={t.kicker} title={t.name} body={t.blurb} />
             ))}
           </div>

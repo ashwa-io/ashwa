@@ -15,6 +15,8 @@ export interface Tool {
   parts: TitledText[];
   steps: string[];
   faqs: Faq[];
+  /** A calculator, not a document: listed apart, with its own section headings. */
+  calc?: { partsTitle: string; stepsTitle: string };
   /** The Ashwa module that does this job without paper. */
   product: { href: string; label: string; body: string };
 }
@@ -22,6 +24,10 @@ export interface Tool {
 const PRIVATE: Faq = {
   q: "Is my data saved or sent anywhere?",
   a: "No. The tool runs entirely in your browser. What you type is kept in your browser's own storage so a refresh does not lose it, and it is never uploaded to Ashwa or anyone else. Press Clear to wipe it.",
+};
+const CALC_PRIVATE: Faq = {
+  q: "Is what I type saved or sent anywhere?",
+  a: "No. The sums are done in your browser. Nothing you type is stored or sent to Ashwa or anyone else, and it is gone when you close the page.",
 };
 const FREE = (thing: string): Faq => ({
   q: `Is this ${thing} maker really free?`,
@@ -540,10 +546,130 @@ export const TOOLS: Tool[] = [
       body: "Ashwa plans routes and stops, tracks every bus live and tells parents when the bus is near, on top of the fee sheet you publish.",
     },
   },
+  {
+    slug: "fuel-mileage-calculator",
+    name: "Fuel mileage calculator",
+    kicker: "Fleet owners and drivers",
+    blurb: "Work out km per litre and fuel cost per km from two full-tank fills.",
+    seo: {
+      title: "Fuel Mileage Calculator: Km per Litre and Cost per Km",
+      description:
+        "Free mileage calculator for cars, trucks and buses. Enter two odometer readings and the fuel filled to get km per litre, fuel cost per km and total fuel cost.",
+    },
+    h1: "Fuel mileage calculator: km per litre and cost per km",
+    lede: "Fill the tank, drive, fill it again. Enter the two odometer readings and the second fill, and get the vehicle's real mileage.",
+    calc: { partsTitle: "What each number means", stepsTitle: "How to measure mileage properly" },
+    about: {
+      title: "Why the full-tank method is the one to trust",
+      paras: [
+        "Mileage is distance divided by fuel used. The hard part is knowing how much fuel was really used, because a fuel gauge is not accurate enough to tell you.",
+        "The full-tank method solves that. Fill the tank to the brim and note the odometer. Drive as usual. Fill to the brim again at the same pump if you can. The litres that went in at the second fill are what the vehicle burned over that distance.",
+        "One stretch can mislead: a loaded trip, hills or city traffic all change the figure. Repeat it over three or four fills and compare vehicles on the same kind of work.",
+      ],
+    },
+    parts: [
+      { title: "Odometer at the first fill", body: "The reading when you filled the tank to full the first time. This is the starting point." },
+      { title: "Odometer at the next fill", body: "The reading when you next filled to full. The difference is the distance covered." },
+      { title: "Fuel filled at the second fill", body: "The litres that went in the second time. This is the fuel used over that distance, as long as both fills were to full." },
+      { title: "Fuel price", body: "Optional. Enter the price you paid per litre to see fuel cost per km and for the whole stretch." },
+      { title: "Km per litre", body: "Distance covered divided by fuel used. Higher is better." },
+      { title: "Fuel cost per km", body: "What each kilometre costs in fuel. This is the figure to use when you quote a trip." },
+    ],
+    steps: [
+      "Fill the tank to full and write down the odometer reading.",
+      "Drive normally, then fill to full again and note the odometer and the litres filled.",
+      "Enter the three numbers here. Repeat over a few fills for a figure you can rely on.",
+    ],
+    faqs: [
+      {
+        q: "How do I calculate mileage by hand?",
+        a: "Subtract the first odometer reading from the second to get the distance. Divide that distance by the litres filled at the second full-tank fill. The answer is km per litre.",
+      },
+      {
+        q: "Why is my mileage lower than the manufacturer's figure?",
+        a: "Published figures come from a standard test. Load, speed, traffic, tyre pressure, idling, air conditioning and driving style all lower the figure on real roads.",
+      },
+      {
+        q: "A vehicle's mileage dropped suddenly. What should I check?",
+        a: "Check tyre pressure, a dragging brake, the air filter and whether a service is overdue. Then check the fuel entries: a fill that is larger than the tank, or fuel bought far from the route, deserves a question.",
+      },
+      {
+        q: "Does this work for diesel trucks and CNG vehicles?",
+        a: "Yes for any fuel sold by the litre. For CNG sold by the kilogram, enter kilograms in place of litres and read the answer as km per kg.",
+      },
+      CALC_PRIVATE,
+    ],
+    product: {
+      href: "/products/maintenance",
+      label: "Maintenance",
+      body: "Ashwa stores each fuel fill with its quantity, cost and odometer against the vehicle, and sets fuel entries beside the distance the tracker recorded.",
+    },
+  },
+  {
+    slug: "trip-cost-calculator",
+    name: "Trip cost calculator",
+    kicker: "Transporters and taxi operators",
+    blurb: "Fuel, tolls, driver allowance and other costs for a trip, with cost per km.",
+    seo: {
+      title: "Trip Cost Calculator for Trucks and Taxis: Cost per Km",
+      description:
+        "Free trip cost calculator. Enter distance, mileage, fuel price, tolls, driver allowance and other costs to get total trip cost, cost per km and what is left.",
+    },
+    h1: "Trip cost calculator for trucks, buses and taxis",
+    lede: "Before you quote a trip, know what it costs you. Enter the distance and your running costs, and see the total, the cost per km and what the freight leaves.",
+    calc: { partsTitle: "What goes into a trip's cost", stepsTitle: "How to cost a trip" },
+    about: {
+      title: "A trip that looks profitable can still lose money",
+      paras: [
+        "Freight is agreed in a phone call. The costs arrive later and in pieces: diesel at two pumps, tolls, the driver's bhatta, loading charges, a permit at a state border. Unless they are added up against the trip, nobody knows whether it earned anything.",
+        "This calculator covers the running costs of one trip. It does not include the costs that do not change with the trip, such as loan instalments, insurance, the driver's salary and tyre wear. Spread those over the month's kilometres and add them to the cost per km when you set your rates.",
+        "Count the empty return too. If the vehicle comes back without a load, enter the distance both ways.",
+      ],
+    },
+    parts: [
+      { title: "Distance", body: "The whole trip, including the return leg if the vehicle comes back empty." },
+      { title: "Mileage", body: "The vehicle's real km per litre under load, not the brochure figure. Use the mileage calculator to find it." },
+      { title: "Fuel price", body: "The price per litre you expect to pay on this route." },
+      { title: "Tolls and parking", body: "Every toll plaza on the route, both ways, plus parking and entry fees." },
+      { title: "Driver allowance", body: "Bhatta, food, night halt and any trip incentive paid on top of salary." },
+      { title: "Other costs", body: "Loading and unloading, border permits or tax, weighbridge, and anything else paid for this trip." },
+    ],
+    steps: [
+      "Enter the distance, the vehicle's mileage and the fuel price.",
+      "Add tolls, the driver's allowance and any other cost for this trip.",
+      "Enter the freight or fare to see what the trip leaves, then decide your quote.",
+    ],
+    faqs: [
+      {
+        q: "How do I work out the cost per km of a truck?",
+        a: "Add up the running costs of a trip (fuel, tolls, driver allowance and other trip expenses) and divide by the kilometres. For a full figure, add your monthly fixed costs divided by the kilometres run in the month.",
+      },
+      {
+        q: "Which costs are not included here?",
+        a: "Fixed and long-term costs: loan instalments, insurance, road tax, permits paid yearly, salaries, tyres, servicing and depreciation. They are real, so build them into your rate per km.",
+      },
+      {
+        q: "Should I count the empty return trip?",
+        a: "Yes. If the vehicle returns without a load, the return distance, fuel and tolls are a cost of the outward trip. Enter the distance both ways.",
+      },
+      {
+        q: "Can I use this for a taxi or a bus?",
+        a: "Yes. The same costs apply. Enter the fare or the total of tickets in the last box to see what the trip leaves.",
+      },
+      CALC_PRIVATE,
+    ],
+    product: {
+      href: "/products/trip-management",
+      label: "Trip management",
+      body: "Ashwa keeps each trip's expenses, fuel cost and payments on the trip itself, so the money in and the money out are worked out for you.",
+    },
+  },
 ];
 
 /** Guides worth reading next to each document, shown under the tool. */
 export const TOOL_GUIDES: Record<string, string[]> = {
+  "fuel-mileage-calculator": ["how-to-reduce-fuel-theft-in-trucks", "fleet-tracking-cost-in-india"],
+  "trip-cost-calculator": ["how-to-reduce-fuel-theft-in-trucks", "fleet-management-software-buying-checklist"],
   "bilty-format": ["how-to-reduce-fuel-theft-in-trucks", "fleet-tracking-cost-in-india"],
   "transport-bill-format": ["fleet-tracking-cost-in-india", "fleet-management-software-buying-checklist"],
   "trip-sheet-format": ["how-gps-vehicle-tracking-works", "vehicle-document-renewals-checklist"],

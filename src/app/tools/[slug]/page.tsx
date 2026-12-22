@@ -89,7 +89,7 @@ export default async function ToolPage({ params }: Props) {
         <section aria-labelledby="parts-title" className="border-y border-border bg-card py-20 md:py-28">
           <div className="wrap">
             <h2 id="parts-title" className="display-2 max-w-3xl">
-              What goes on it
+              {tool.calc?.partsTitle ?? "What goes on it"}
             </h2>
             <ul className="mt-12 grid gap-x-16 lg:grid-cols-2">
               {tool.parts.map((p) => (
@@ -105,7 +105,7 @@ export default async function ToolPage({ params }: Props) {
         <section aria-labelledby="steps-title" className="py-20 md:py-28">
           <div className="wrap">
             <h2 id="steps-title" className="display-2 max-w-3xl">
-              How to make it
+              {tool.calc?.stepsTitle ?? "How to make it"}
             </h2>
             <ol className="mt-12 grid gap-10 md:grid-cols-3">
               {tool.steps.map((s, i) => (

@@ -1,5 +1,12 @@
 import type { Article } from "../types";
 
+import vsFleetx from "./ashwa-vs-fleetx";
+import vsLoconav from "./ashwa-vs-loconav";
+import vsTrackobit from "./ashwa-vs-trackobit";
+import vsWheelseye from "./ashwa-vs-wheelseye";
+import rentalSetup from "./rental-car-tracking-setup";
+import schoolBusCost from "./school-bus-tracking-cost";
+import smallTruckFleets from "./truck-tracking-for-small-fleet-owners";
 import ais140Explained from "./ais-140-explained";
 import fleetChecklist from "./fleet-management-software-buying-checklist";
 import fleetTrackingCost from "./fleet-tracking-cost-in-india";
@@ -13,6 +20,13 @@ import trackerTypes from "./wired-vs-obd-vs-wireless-gps-trackers";
 
 /** Newest first. */
 export const articles: Article[] = [
+  schoolBusCost,
+  smallTruckFleets,
+  rentalSetup,
+  vsLoconav,
+  vsFleetx,
+  vsTrackobit,
+  vsWheelseye,
   schoolBusRules,
   companiesCompared,
   documentRenewals,
