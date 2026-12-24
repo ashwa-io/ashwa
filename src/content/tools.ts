@@ -384,9 +384,9 @@ export const TOOLS: Tool[] = [
     kicker: "Drivers and supervisors",
     blurb: "A one-page daily walk-round check: tyres, lights, fluids, safety kit, documents.",
     seo: {
-      title: "Daily Vehicle Inspection Checklist: Free Printable PDF",
+      title: "Vehicle Inspection Checklist: Free Daily Format, Printable PDF",
       description:
-        "Print a daily vehicle inspection checklist for free. Covers lights, tyres, fluids, brakes, safety kit and documents. Add your own items and download the PDF.",
+        "Free vehicle inspection checklist for the daily walk-round. Tick lights, tyres, brakes, fluids, safety kit and papers, add your own checks, then print or save as PDF.",
     },
     h1: "Daily vehicle inspection checklist, ready to print",
     lede: "The walk-round check a driver does before the first trip, on one page. Add your company, the vehicle and any checks of your own.",
