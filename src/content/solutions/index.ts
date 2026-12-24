@@ -10,6 +10,7 @@ import assetTracking from "./asset-tracking";
 import wasteCollectionTracking from "./waste-collection-tracking";
 import whiteLabelGpsPlatform from "./white-label-gps-platform";
 import enterprise from "./enterprise";
+import gpsTrackingDelhi from "./gps-tracking-delhi";
 
 export const solutions: PageDoc[] = [
   gpsVehicleTrackingSystem,
@@ -23,4 +24,5 @@ export const solutions: PageDoc[] = [
   wasteCollectionTracking,
   whiteLabelGpsPlatform,
   enterprise,
+  gpsTrackingDelhi,
 ];
