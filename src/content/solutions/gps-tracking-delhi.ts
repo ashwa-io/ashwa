@@ -7,7 +7,7 @@ const doc: PageDoc = {
   seo: {
     title: "GPS Vehicle Tracking in Delhi NCR for Trucks, Buses and Cars",
     description:
-      "Ashwa is a GPS vehicle tracking company based in Delhi. Trackers for trucks, school buses, cabs and rental cars, with live map, alerts, trips and reminders.",
+      "Ashwa is a GPS vehicle tracking company based in Delhi. Trackers fitted across NCR for trucks, school buses, cabs and rental cars, with live map and alerts.",
     keywords: [
       "GPS tracker in Delhi",
       "GPS vehicle tracking Delhi",
@@ -45,7 +45,7 @@ const doc: PageDoc = {
     },
     {
       title: "Trackers are fitted",
-      body: "A tracker goes into each vehicle. Once it reports, the vehicle appears in your account, and you arrange vehicles into groups by branch, route or customer.",
+      body: "We fit a tracker in each vehicle, anywhere in Delhi NCR. Once it reports, the vehicle appears in your account, and you arrange vehicles into groups by branch, route or customer.",
     },
     {
       title: "Set zones and alerts",
@@ -163,7 +163,7 @@ const doc: PageDoc = {
     },
     {
       q: "Do you fit trackers in Noida, Gurugram, Ghaziabad and Faridabad?",
-      a: "Tell us where your vehicles are parked when you ask for a quote. We confirm how fitting will be arranged for that location before you order.",
+      a: "Yes. We fit trackers across Delhi NCR, including Noida, Gurugram, Ghaziabad and Faridabad. Tell us where your vehicles are parked when you ask for a quote.",
     },
     {
       q: "What does a GPS tracker cost in Delhi?",
