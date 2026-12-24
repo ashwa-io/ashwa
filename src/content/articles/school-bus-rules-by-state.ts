@@ -2,9 +2,9 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "school-bus-rules-by-state-in-india",
-  title: "School bus rules in India by state: GPS, CCTV and speed limits",
+  title: "School Bus Speed Limit in India: State Rules for GPS and CCTV",
   description:
-    "School bus rules in India by state: what Maharashtra, Tamil Nadu, UP, MP, Kerala and others ask for on GPS, CCTV and speed limits, with sources.",
+    "School bus speed limit in India: central rules cap the governor at 60 km/h and many states set 40. State by state table for speed, GPS and CCTV, with sources.",
   category: "School transport",
   published: "2026-12-15",
   readMinutes: 9,
