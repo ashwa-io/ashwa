@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 import { pageMeta } from "@/components/site/page-hero";
 import { Breadcrumbs, CardLink, FaqList, JsonLd } from "@/components/site/ui";
+import { AfterDownload } from "@/components/tools/after-download";
 import { ToolLoader } from "@/components/tools/tool-loader";
 import { articles } from "@/content";
 import { TOOLS, TOOL_GUIDES, getTool } from "@/content/tools";
@@ -44,6 +45,7 @@ export default async function ToolPage({ params }: Props) {
       <section aria-label={tool.name} className="pb-20 md:pb-28 print:p-0">
         <div className="wrap print:max-w-none print:p-0">
           <ToolLoader slug={tool.slug} />
+          <AfterDownload slug={tool.slug} name={tool.name} />
         </div>
       </section>
 

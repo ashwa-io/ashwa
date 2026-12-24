@@ -115,6 +115,7 @@ export function Workbench({ def }: { def: ToolDef }) {
     document.title = def.file(dv);
     window.addEventListener("afterprint", () => (document.title = title), { once: true });
     track("pdf_download", { tool: def.slug });
+    dispatchEvent(new Event("ashwa:pdf"));
     window.print();
   };
 
