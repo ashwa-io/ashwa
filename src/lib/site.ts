@@ -15,7 +15,7 @@ export const CONTACT = {
 } as const;
 
 /** Last revision of the privacy policy, terms and deletion pages. */
-export const LEGAL_UPDATED = "16 December 2026";
+export const LEGAL_UPDATED = "2 January 2027";
 
 /** Last content revision of the marketing pages, used by the sitemap. */
 export const CONTENT_UPDATED = "2026-11-25";

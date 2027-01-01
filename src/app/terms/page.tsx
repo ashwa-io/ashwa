@@ -7,7 +7,7 @@ import { CONTACT } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms for using the Ashwa website, vehicle tracking platform and mobile app.",
+    "Terms for using the Ashwa website, vehicle tracking platform and mobile apps.",
   alternates: { canonical: "/terms" },
 };
 
@@ -19,13 +19,35 @@ export default function TermsPage() {
       intro={
         <p>
           These terms apply to the ashwa.io website, the Ashwa vehicle tracking
-          platform and the Ashwa mobile app (the &quot;Services&quot;),
+          platform and the Ashwa mobile apps (the &quot;Services&quot;),
           provided by Ashwa, {CONTACT.address}. By using the Services you agree
           to them. If your organization has a separate written agreement with
           us, that agreement takes priority where the two differ.
         </p>
       }
     >
+      <LegalSection id="apps" title="Apps these terms cover">
+        <p>These terms apply to both Ashwa apps on Google Play:</p>
+        <ul>
+          <li>
+            <strong>Ashwa</strong> (io.ashwa.app), for the staff of an
+            organization that uses Ashwa: owners, managers, drivers and
+            attendants.
+          </li>
+          <li>
+            <strong>Ashwa Parent: Bus Tracking</strong>{" "}
+            (io.ashwa.schoolparent), for parents and guardians whose school
+            uses Ashwa for its buses. The school decides who gets access and
+            which children and buses a parent can see.
+          </li>
+        </ul>
+        <p>
+          In these terms, &quot;the mobile app&quot; means either app, and
+          &quot;your organization&quot; means the company or school that gave
+          you access.
+        </p>
+      </LegalSection>
+
       <LegalSection id="accounts" title="Accounts">
         <ul>
           <li>
@@ -86,7 +108,7 @@ export default function TermsPage() {
       <LegalSection id="fees" title="Fees">
         <p>
           Fees, billing and subscription terms are set in your
-          organization&apos;s order or agreement with Ashwa. The mobile app is
+          organization&apos;s order or agreement with Ashwa. Both mobile apps are
           free to download.
         </p>
       </LegalSection>
